@@ -1,0 +1,20 @@
+# Vídeos y modelos: no se suben (límite de 100 MB de GitHub y privacidad)
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.pt
+*.onnx
+
+# Imágenes generadas (se pueden regenerar con scripts/process_videos.py)
+frames/
+previews/
+*.jpg
+*.jpeg
+*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/

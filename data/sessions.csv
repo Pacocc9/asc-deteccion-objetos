@@ -1,0 +1,31 @@
+video,archivo_original,sesion,luz,fondo,orientacion,duracion_s,reparto
+s1_clip01.mov,IMG_5482.mov,s1,luz fuerte de habitación,baldosa,vertical,38.4,train
+s1_clip02.mov,IMG_5483_1.mov,s1,luz fuerte de habitación,baldosa,vertical,56.6,train
+s1_clip03.mov,IMG_5484_1.mov,s1,luz fuerte de habitación,baldosa,vertical,49.1,train
+s1_clip04.mov,IMG_5485_1.mov,s1,luz fuerte de habitación,baldosa,vertical,52.0,train
+s1_clip05.mov,IMG_5486.mov,s1,luz fuerte de habitación,baldosa,vertical,27.6,valid
+s1_clip06.mov,IMG_5487_1.mov,s1,luz fuerte de habitación,baldosa,vertical,55.1,test
+s2_lampara_clip01.mov,IMG_5467.mov,s2,lámpara,baldosa,horizontal,56.1,train
+s2_lampara_clip02.mov,IMG_5469.mov,s2,lámpara,baldosa,horizontal,101.2,train
+s2_lampara_clip03.mov,IMG_5470.mov,s2,lámpara,baldosa,horizontal,103.1,train
+s2_lampara_clip04.mov,IMG_5471.mov,s2,lámpara,baldosa,horizontal,77.0,train
+s2_lampara_clip05.mov,IMG_5472.mov,s2,lámpara,baldosa,horizontal,54.3,valid
+s2_lampara_clip06.mov,IMG_5473.mov,s2,lámpara,baldosa,horizontal,58.5,test
+s3_tenue_clip01.mov,IMG_5474_1.mov,s3,tenue,baldosa,vertical,38.9,train
+s3_tenue_clip02.mov,IMG_5475.mov,s3,tenue,baldosa,vertical,50.7,train
+s3_tenue_clip03.mov,IMG_5476_1.mov,s3,tenue,baldosa,vertical,59.1,train
+s3_tenue_clip04.mov,IMG_5477.mov,s3,tenue,baldosa,vertical,47.2,train
+s3_tenue_clip05.mov,IMG_5478.mov,s3,tenue,baldosa,vertical,46.6,valid
+s3_tenue_clip06.mov,IMG_5480_1.mov,s3,tenue,baldosa,vertical,43.2,test
+s4_manta_clip01.mov,IMG_5490.mov,s4,luz fuerte de habitación,manta gris,vertical,43.0,train
+s4_manta_clip02.mov,IMG_5491_1.mov,s4,luz fuerte de habitación,manta gris,vertical,53.4,train
+s4_manta_clip03.mov,IMG_5492.mov,s4,luz fuerte de habitación,manta gris,vertical,58.9,train
+s4_manta_clip04.mov,IMG_5493_1.mov,s4,luz fuerte de habitación,manta gris,vertical,53.2,train
+s4_manta_clip05.mov,IMG_5494_1.mov,s4,luz fuerte de habitación,manta gris,vertical,41.1,valid
+s4_manta_clip06.mov,IMG_5495.mov,s4,luz fuerte de habitación,manta gris,vertical,49.3,test
+s5_natural_clip01.mov,IMG_5507.mov,s5,luz natural de ventana,baldosa,vertical,40.8,test
+s5_natural_clip02.mov,IMG_5508_1.mov,s5,luz natural de ventana,baldosa,vertical,51.8,test
+s5_natural_clip03.mov,IMG_5509.mov,s5,luz natural de ventana,baldosa,vertical,79.0,test
+s5_natural_clip04.mov,IMG_5510.mov,s5,luz natural de ventana,baldosa,vertical,47.5,test
+s5_natural_clip05.mov,IMG_5511.mov,s5,luz natural de ventana,baldosa,vertical,58.3,test
+s5_natural_clip06.mov,IMG_5513.mov,s5,luz natural de ventana,baldosa,vertical,54.1,test

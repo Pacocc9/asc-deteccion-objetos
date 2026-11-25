@@ -1,0 +1,33 @@
+{
+  "_nota": "Ventana de recorte por sesión, en píxeles y con el vídeo ya girado como se ve (x, y = esquina superior izquierda). Se verifica con: process_videos.py preview.",
+  "s1": {
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1330
+  },
+  "s2": {
+    "x": 0,
+    "y": 0,
+    "w": 1380,
+    "h": 1080
+  },
+  "s3": {
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1330
+  },
+  "s4": {
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1400
+  },
+  "s5": {
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1480
+  }
+}
