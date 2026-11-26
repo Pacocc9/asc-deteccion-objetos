@@ -24,3 +24,4 @@ __pycache__/
 # Modelos entrenados y predicciones (se regeneran con los scripts)
 models/
 predictions/
+audit/
