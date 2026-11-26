@@ -268,7 +268,10 @@ def cmd_predict(args):
     resumen = {"imagenes": len(datos), "ms_por_imagen": float(t.mean() * 1000),
                "fps": float(1 / t.mean()), "hilos": args.hilos, "lado_max": LADO_MAX,
                "nota": "Solo CPU. Incluye leer la imagen ya cargada, HOG, SVM y NMS."}
-    (salida.parent / f"velocidad_{args.split}.json").write_text(json.dumps(resumen, indent=2))
+    resultados = RAIZ / "results"
+    resultados.mkdir(exist_ok=True)
+    (resultados / f"hog_svm_seed{args.seed}_{args.split}_velocidad.json").write_text(
+        json.dumps(resumen, indent=2))
     print(f"{len(datos)} imágenes -> {salida}")
     print(f"Velocidad: {resumen['ms_por_imagen']:.0f} ms/imagen = {resumen['fps']:.2f} FPS (CPU, {args.hilos} hilos)")
 
