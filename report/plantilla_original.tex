@@ -1,0 +1,508 @@
+%============================================================
+%  FINAL PROJECT REPORT TEMPLATE
+%  Applications of Soft Computing -- Machine Learning block
+%
+%  Choose ONE track below (EEG or detection), fill in the
+%  macros, and replace every "TODO". Delete the grey guidance
+%  text (the \guide{...} boxes) before submitting.
+%
+%  Compile with: pdflatex -> bibtex -> pdflatex -> pdflatex
+%  (bibliography in refs.bib)
+%
+%  Layout modelled on a master's thesis report: abstract,
+%  introduction with state of the art, methods, results,
+%  discussion, conclusions, appendices.
+%============================================================
+
+\documentclass[12pt, a4paper]{report}
+
+%------------------------------------------------------------
+% 1. YOUR DETAILS AND TRACK  (edit this block only)
+%------------------------------------------------------------
+\newcommand{\projecttitle}{TODO: A specific title that states task, data and method}
+\newcommand{\authorname}{TODO: Your name}
+\newcommand{\supervisor}{TODO: Lecturer's name}
+\newcommand{\datestr}{TODO: Month Year}
+\newcommand{\coursename}{Applications of Soft Computing}
+
+% Track: keep ONE of the next two lines.
+\newif\ifeeg
+\eegtrue      % EEG seizure prediction
+%\eegfalse    % Real-time object detection
+
+%------------------------------------------------------------
+% PACKAGES
+%------------------------------------------------------------
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm,
+            left=3cm, right=2.5cm, headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}   % use [spanish] if you write in Spanish
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, bm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage[colorlinks=true,
+            linkcolor=NavyBlue,
+            citecolor=NavyBlue,
+            urlcolor=NavyBlue]{hyperref}
+
+%------------------------------------------------------------
+% COLOURS
+%------------------------------------------------------------
+\definecolor{royalblue}{RGB}{32, 78, 146}
+\definecolor{accentorange}{RGB}{210, 105, 30}
+
+%------------------------------------------------------------
+% PENDING-CHECK MARKER
+% Use \tocheck{what} for anything unverified. Set to
+% \showchecksfalse only when every mark is resolved.
+%------------------------------------------------------------
+\newif\ifshowchecks
+\showcheckstrue
+\newcommand{\tocheck}[1]{%
+  \ifshowchecks\textcolor{red}{\textbf{[CHECK:}~#1\textbf{]}}\fi}
+
+%------------------------------------------------------------
+% GUIDANCE BOXES (delete before submitting)
+%------------------------------------------------------------
+\newif\ifshowguide
+\showguidetrue    % change to \showguidefalse to hide all guidance
+\newcommand{\guide}[1]{%
+  \ifshowguide
+    \begin{tcolorbox}[colback=black!4, colframe=black!35, boxrule=0.4pt,
+      left=4pt, right=4pt, top=3pt, bottom=3pt, breakable]
+      \small\textit{#1}
+    \end{tcolorbox}
+  \fi}
+
+%------------------------------------------------------------
+% CUSTOM BOXES
+%------------------------------------------------------------
+\newtcolorbox{findingbox}[1][]{
+  enhanced, breakable, colback=blue!5!white, colframe=royalblue,
+  fonttitle=\bfseries, title={Key Finding}, #1}
+
+\newtcolorbox{warningbox}[1][]{
+  enhanced, breakable, colback=orange!8!white, colframe=accentorange,
+  fonttitle=\bfseries, title={Important Note}, #1}
+
+%------------------------------------------------------------
+% HEADER / FOOTER
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{\coursename{} --- Final project}}
+\fancyhead[R]{\small\textit{\authorname}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{royalblue}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+
+%============================================================
+\begin{document}
+%============================================================
+
+%------------------------------------------------------------
+% TITLE PAGE
+%------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  % \includegraphics[width=0.35\textwidth]{logo}\\[1cm]
+  {\scshape\Large Universidad TODO\par}
+  {\scshape\large \coursename\par}
+  \vspace{2cm}
+  \rule{\textwidth}{1.5pt}\\[0.5em]
+  {\huge\bfseries\color{royalblue} \projecttitle\par}
+  \rule{\textwidth}{1.5pt}
+  \vspace{1.5cm}
+  {\large\bfseries Final Project Report\par}
+  \vspace{0.5cm}
+  {\large \ifeeg EEG seizure prediction \else Real-time object detection \fi\par}
+  \vspace{1cm}
+  \begin{tabular}{rl}
+    \textbf{Author:}     & \authorname \\[0.4em]
+    \textbf{Lecturer:}   & \supervisor \\[0.4em]
+    \textbf{Date:}       & \datestr \\
+  \end{tabular}
+  \vfill
+\end{titlepage}
+
+\pagenumbering{roman}
+
+%------------------------------------------------------------
+% ABSTRACT
+%------------------------------------------------------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\guide{Write this last, in one paragraph of at most 250 words, with these labelled parts: \textbf{Background}, \textbf{Methods}, \textbf{Results}, \textbf{Conclusions}. Report the main numbers with their uncertainty and always against the baseline. State what did not work. No claims that the results do not support.}
+
+\textbf{Background.} TODO. \textbf{Methods.} TODO. \textbf{Results.} TODO. \textbf{Conclusions.} TODO.
+
+\vspace{1em}
+\noindent\textbf{Keywords:} TODO; TODO; TODO; TODO.
+
+\newpage
+\tableofcontents
+\listoffigures
+\listoftables
+
+%------------------------------------------------------------
+% LIST OF ABBREVIATIONS
+%------------------------------------------------------------
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  AUC      & Area under the receiver operating characteristic curve \\
+  CI       & Confidence interval \\
+  CNN      & Convolutional neural network \\
+  \ifeeg
+  EEG      & Electroencephalography \\
+  FPR/h    & False predictions per hour \\
+  SOP      & Seizure occurrence period \\
+  SPH      & Seizure prediction horizon \\
+  \else
+  AP       & Average precision \\
+  FPS      & Frames per second \\
+  IoU      & Intersection over union \\
+  mAP      & Mean average precision \\
+  \fi
+  % TODO: add every abbreviation you use
+\end{tabularx}
+
+\clearpage
+\pagenumbering{arabic}
+
+%============================================================
+\chapter{Introduction}
+\label{ch:intro}
+%============================================================
+
+\section{Motivation}
+\guide{One or two paragraphs. Who needs this, and what goes wrong without it? Cite sources for every factual claim. Finish with the specific question this project asks.}
+
+TODO.
+
+\section{State of the Art}
+\label{sec:state-of-the-art}
+\guide{\ifeeg Cite at least 5 peer-reviewed sources that you have opened and read, from reputable journals or conferences.\else Cite at least 3 peer-reviewed or well-established sources that you have opened and read, enough to justify which detectors you compare.\fi Group them by approach (for example by biomarker, by model family or by task), not one paragraph per paper. For each group say what the approach does, what it needs and where it fails. Date every claim about ``best'' results. Complete the literature table in Appendix~\ref{app:literature} as you go.}
+
+\paragraph{Approach family A.} TODO~\cite{example2020}.
+
+\paragraph{Approach family B.} TODO.
+
+\paragraph{Gaps.} TODO: what remains open, and which gap does your project address?
+
+\section{Objectives and Hypotheses}
+\label{sec:objectives}
+\guide{State one general objective and two to four specific objectives (O1, O2, \dots). \ifeeg Then write the hypothesis as a question your experiments can answer, with a result that would count as a ``no''. A null result is a valid result.\else Then state what a successful system looks like, for example a target recall at a stated speed on your own test set.\fi}
+
+The general objective was TODO. The specific objectives were:
+\begin{enumerate}
+  \item[\textbf{O1.}] TODO.
+  \item[\textbf{O2.}] TODO.
+  \item[\textbf{O3.}] TODO.
+\end{enumerate}
+
+\ifeeg\textbf{Hypothesis.} TODO.\else\textbf{Success criterion.} TODO.\fi
+
+\section{Structure of the Document}
+Chapter~\ref{ch:methods} describes data, preprocessing, models and validation. Chapter~\ref{ch:results} reports the results. Chapter~\ref{ch:discussion} interprets them and lists limitations. Chapter~\ref{ch:conclusions} concludes. The appendices contain the reproduction table, supplementary analyses and the AI-use disclosure.
+
+%============================================================
+\chapter{Materials and Methods}
+\label{ch:methods}
+%============================================================
+
+\section{Data}
+\label{sec:data}
+\ifeeg
+\guide{Name the dataset, where it was obtained and under what licence. Give the number of subjects, the number of recordings and seizures, the duration, the sampling rate and the montage. Explain how seizures were labelled and by whom. Report how many seizures each patient has and which patients you excluded and why.}
+\else
+\guide{Describe the scene, the camera (model, resolution, frame rate) and the number of recording sessions. For each session give date, place and lighting. State the classes, how many images each class has and how many hard negatives. Explain the annotation rules you wrote and how you checked label quality. If you used a public dataset, say so and state its licence and its role (seed only, not your main data).}
+\fi
+
+TODO.
+
+\begin{table}[H]
+\centering
+\caption{TODO: dataset summary.}
+\label{tab:data}
+\begin{tabular}{lrr}
+\toprule
+ & TODO & TODO \\
+\midrule
+TODO & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preprocessing}
+\label{sec:preprocessing}
+\ifeeg
+\guide{List every step in order and justify each with a source or a measurement: filtering, notch, re-referencing, artefact handling, windowing, normalisation. State whether each step is fitted on training data only. If you follow a paper, point to the row in the reproduction table (Appendix~\ref{app:repro}).}
+\else
+\guide{Explain how frames were sampled from the videos (rate, rule), the image size, normalisation and any augmentation. Augmentation is applied to the training set only. Describe the split: by video or session, never by frame.}
+\fi
+
+TODO.
+
+\section{Features or Representations}
+\label{sec:features}
+\ifeeg
+\guide{Describe the biomarker(s) or representation(s) you computed, with the formula, the parameters and the source that motivates each. Explain why it is physiologically plausible. Say what you compare it with: raw signals, simple band power, and so on.}
+\else
+\guide{Describe the detector input (image size, colour space) and any hand-crafted features used by the baseline (for example HOG). Justify design choices with a source or an experiment.}
+\fi
+
+TODO.
+
+\section{Models}
+\label{sec:models}
+\guide{Describe at least two model families and why you chose them. For each, give the architecture, the loss, the optimiser, the learning rate, the batch size, the early-stopping rule, the regularisation and the number of seeds. A single table summarising all training settings is expected.}
+
+\begin{table}[H]
+\centering
+\caption{TODO: training settings of all models.}
+\label{tab:method_summary}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccc}
+\toprule
+Setting & Baseline & Model 1 & Model 2 & \\
+\midrule
+Input            & TODO & TODO & TODO & \\
+Loss             & TODO & TODO & TODO & \\
+Optimiser / LR   & TODO & TODO & TODO & \\
+Early stopping   & TODO & TODO & TODO & \\
+Seeds            & TODO & TODO & TODO & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Baseline}
+\guide{The baseline must be simple, tuned with a comparable effort and evaluated with exactly the same split, data and metrics as the main models. Examples: logistic regression on band power, a random predictor, HOG with an SVM. A baseline that is weaker by design is an unfair baseline and caps the mark.}
+
+TODO.
+
+\section{Validation Strategy}
+\label{sec:validation}
+\ifeeg
+\guide{Leave-one-seizure-out (or similar chronological split), done per patient, with seizures assigned to folds before windows are cut. Say what is fitted on what. State the seizure occurrence period (SOP) and the prediction horizon (SPH). Describe the alarm rule (for example k of n windows, refractory period) and how its threshold was tuned on validation seizures only.}
+\else
+\guide{Train, validation and test sets are split by video or session. Describe the extra test on a clip from a place or lighting condition never seen in training. Describe the decision layer (tracking, rule, number of frames N) and how it is evaluated on hand-labelled clips.}
+\fi
+
+TODO.
+
+\section{Metrics and Statistical Analysis}
+\label{sec:stats}
+\ifeeg
+\guide{Report sensitivity (fraction of seizures with a correct alarm) and false predictions per hour of interictal recording, per patient. Compare with a random predictor at the same alarm rate. Give confidence intervals (for example bootstrap over seizures) and say how the models are compared.}
+\else
+\guide{Report mAP@0.5 and mAP@0.5:0.95, precision and recall per class, FPS on stated hardware including pre- and post-processing, and for the decision layer: alerts caught, false alerts per minute and delay. Compare models with a paired bootstrap interval on the same test frames.}
+\fi
+
+TODO.
+
+\section{Software and Reproducibility}
+\label{sec:software}
+\guide{List the libraries with versions, the hardware, the random seeds, and where the code and the frozen dataset version are. Someone else should be able to rerun everything from this section.}
+
+TODO.
+
+%============================================================
+\chapter{Results}
+\label{ch:results}
+%============================================================
+\guide{Report results only, no interpretation here. Every table and figure needs a caption that says what to conclude. Report every result against the baseline, with uncertainty, and give the spread over seeds.}
+
+\section{Data Overview}
+\ifeeg
+\guide{Required figures: an example of an annotated seizure with its preictal window marked; an example of normal interictal EEG on the same scale; counts of seizures and interictal hours per patient.}
+\else
+\guide{Required figures: class counts and images per session; annotated samples; original versus augmented examples.}
+\fi
+
+TODO.
+
+\begin{figure}[H]
+\centering
+% \includegraphics[width=0.9\linewidth]{figures/overview.pdf}
+\fbox{\parbox{0.8\linewidth}{\centering\vspace{2cm}TODO: figure\vspace{2cm}}}
+\caption{TODO: say what the reader should conclude from this figure.}
+\label{fig:overview}
+\end{figure}
+
+\section{Training Behaviour}
+\guide{Loss and metric curves for training and validation, for every model, with the spread over seeds. Comment on over- or underfitting.}
+
+TODO.
+
+\section{Main Comparison with the Baseline}
+\label{sec:main-comparison}
+\ifeeg
+\guide{Required: a table and a plot of sensitivity and false predictions per hour per patient, with intervals, for every model and the baseline and the random predictor; ROC or PR curves; a confusion matrix; the alarm timeline over a long recording; a heatmap or scalp map of your feature if it allows it.}
+\else
+\guide{Required: a table of mAP, precision, recall and FPS for every model and the baseline; PR curves per class; a confusion matrix; a speed against accuracy plot with the hardware stated.}
+\fi
+
+\begin{table}[H]
+\centering
+\caption{TODO: main results, mean $\pm$ SD over seeds, with 95\% CI.}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Model & TODO & TODO & TODO \\
+\midrule
+Baseline & -- & -- & -- \\
+Model 1  & -- & -- & -- \\
+Model 2  & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+TODO: one sentence stating the main result, with its number and its uncertainty.
+\end{findingbox}
+
+\section{\ifeeg Test of the Hypothesis\else Analysis by Condition\fi}
+\ifeeg
+\guide{Show the experiment that answers the question in Section~\ref{sec:objectives}, for example the biomarker against a simple baseline feature set, or preictal against interictal values with a statistical test.}
+\else
+\guide{Break the results down by the conditions in your data, for example recall per lighting condition for each model with an interval on the difference.}
+\fi
+
+TODO.
+
+\section{Decision Layer / Alarm Evaluation}
+\guide{Evaluate the alerts, not only the frame-level scores, on data not used to tune the rule.}
+
+TODO.
+
+\section{Error Analysis}
+\guide{Show examples of failures (missed seizures, false alarms, missed or wrong detections), grouped by cause. This feeds the discussion.}
+
+TODO.
+
+%============================================================
+\chapter{Discussion}
+\label{ch:discussion}
+%============================================================
+
+\section{Summary of Main Findings}
+\guide{At most five findings, each with its number.}
+
+TODO.
+
+\section{Interpretation}
+\guide{Explain the results in terms of the literature and the mechanism. Distinguish what the data show from what you speculate.}
+
+TODO.
+
+\section{Comparison with Published Work}
+\guide{Published numbers are rarely comparable (different splits, horizons and metrics). Say what differs before comparing, and do not claim to beat a number you could not reproduce.}
+
+TODO.
+
+\section{Limitations}
+\guide{Group them: data size and diversity, labels, validation, models, and generalisation. Be specific about what could invalidate your result.}
+
+TODO.
+
+\section{Future Work}
+TODO.
+
+%============================================================
+\chapter{Conclusions}
+\label{ch:conclusions}
+%============================================================
+\guide{Answer each objective in one or two sentences. No new results here.}
+
+TODO.
+
+%============================================================
+\appendix
+%============================================================
+
+\chapter{Reproduction Table}
+\label{app:repro}
+\guide{If you reproduce the preprocessing of a paper, list every step: what the paper says, what you did and why. Differences are fine. Undocumented differences are not.}
+
+\begin{table}[H]
+\centering
+\caption{Reproduction of TODO (author, year).}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+Step & Paper says & I did & Why \\
+\midrule
+TODO & TODO & TODO & TODO \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Literature Table}
+\label{app:literature}
+\guide{One row per source you read. Include the DOI so that anyone can check it.}
+
+\begin{table}[H]
+\centering
+\caption{Sources read for the state of the art.}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{3cm}p{3cm}p{3cm}p{3cm}p{3cm}}
+\toprule
+Reference & Data & Method & Main result & Limitation \\
+\midrule
+TODO & TODO & TODO & TODO & TODO \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\chapter{Supplementary Analyses}
+\guide{Move secondary and robustness analyses here. The main text keeps one message per section.}
+
+TODO.
+
+\chapter{Use of AI Tools}
+\label{app:ai}
+\guide{AI tools are allowed, but their use must be disclosed. List the tool, what you used it for, and how you checked its output. You are graded on understanding, and you may be asked to explain or rerun any part of your code in the defence.}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Tool & Used for & How I checked it \\
+\midrule
+TODO & TODO & TODO \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%------------------------------------------------------------
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

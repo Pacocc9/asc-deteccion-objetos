@@ -10,8 +10,10 @@
 frames/
 previews/
 *.jpg
+!report/figures/*.jpg
 *.jpeg
 *.png
+!report/figures/*.png
 
 # Python
 __pycache__/
