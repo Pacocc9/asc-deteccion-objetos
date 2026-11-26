@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['destornillador', 'taza', 'tijeras']
+
+roboflow:
+  workspace: pacos-workspace-u0lge
+  project: asc-deteccion-objetos
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/pacos-workspace-u0lge/asc-deteccion-objetos/dataset/1
