@@ -47,6 +47,11 @@ def redondea8(x, minimo=32):
 
 
 def hog_para(ventana):
+    if not hasattr(cv2, "HOGDescriptor"):
+        raise SystemExit(
+            f"Tu OpenCV ({cv2.__version__}) no incluye HOGDescriptor. Instala la 4.11:\n"
+            "  py -m pip uninstall -y opencv-python opencv-python-headless opencv-contrib-python\n"
+            "  py -m pip install opencv-python==4.11.0.86")
     return cv2.HOGDescriptor(ventana, (16, 16), (8, 8), (8, 8), 9)
 
 
