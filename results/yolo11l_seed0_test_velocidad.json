@@ -1,0 +1,11 @@
+{
+  "modelo": "yolo11l_seed0",
+  "imagenes": 240,
+  "ms_por_imagen": 487.5096420864187,
+  "fps": 2.0512414805177013,
+  "hilos": 1,
+  "lado_max": 640,
+  "dispositivo": "cpu",
+  "torch": "2.15.0+cpu",
+  "nota": "Im\u00e1genes precargadas; incluye preprocesado, inferencia y NMS."
+}
