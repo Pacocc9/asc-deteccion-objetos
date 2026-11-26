@@ -1,0 +1,56 @@
+imagen_auditoria,reparto,categoria,nota
+test_s1_clip06_t010.32.jpg,test,dudoso_oclusion_o_borde,destornillador con el mango tapado por la mano; el modelo no lo ve
+test_s1_clip06_t019.50.jpg,test,falsa_alarma_modelo,el modelo confunde el cuchillo con un destornillador
+test_s1_clip06_t021.79.jpg,test,falsa_alarma_modelo,cuchillo confundido con destornillador
+test_s1_clip06_t026.38.jpg,test,falsa_alarma_modelo,cuchillo confundido con destornillador
+test_s1_clip06_t028.68.jpg,test,falsa_alarma_modelo,cuchillo confundido con destornillador
+test_s1_clip06_t030.97.jpg,test,falsa_alarma_modelo,cuchillo confundido con destornillador
+test_s1_clip06_t033.27.jpg,test,revisar_privacidad,forma oscura en el borde superior que podria ser pelo; el modelo la toma por taza
+test_s2_lampara_clip06_t010.97.jpg,test,falsa_alarma_modelo,el modelo solo detecta los mangos de las tijeras cerradas; la etiqueta es correcta
+test_s2_lampara_clip06_t020.73.jpg,test,dudoso_oclusion_o_borde,"tijeras en la mano, casi fuera de la imagen"
+test_s3_tenue_clip06_t002.70.jpg,test,dudoso_oclusion_o_borde,tijeras casi tapadas por la mano
+test_s3_tenue_clip06_t013.50.jpg,test,falsa_alarma_modelo,deteccion parcial de las tijeras; la etiqueta es correcta
+test_s3_tenue_clip06_t020.70.jpg,test,dudoso_oclusion_o_borde,"taza en la mano, casi fuera de la imagen"
+test_s3_tenue_clip06_t022.50.jpg,test,revisar_privacidad,deteccion parcial de tijeras (etiqueta correcta); revisar la silueta negra de la izquierda
+test_s3_tenue_clip06_t024.30.jpg,test,revisar_privacidad,destornillador casi tapado por el brazo; revisar la silueta negra de la izquierda
+test_s3_tenue_clip06_t029.70.jpg,test,falsa_alarma_modelo,deteccion parcial del destornillador; la etiqueta es correcta
+test_s3_tenue_clip06_t036.90.jpg,test,caja_holgada,la caja del destornillador incluye la mano; deberia ajustarse a la parte visible
+test_s4_manta_clip06_t027.73.jpg,test,dudoso_oclusion_o_borde,tijeras casi tapadas por la mano
+test_s5_natural_clip01_t012.76.jpg,test,dudoso_oclusion_o_borde,tijeras casi tapadas por la mano
+test_s5_natural_clip01_t016.16.jpg,test,dudoso_oclusion_o_borde,tijeras casi tapadas
+test_s5_natural_clip01_t021.26.jpg,test,dudoso_oclusion_o_borde,solo se ve un trozo pequeno de las tijeras
+test_s5_natural_clip01_t028.07.jpg,test,dudoso_oclusion_o_borde,destornillador con el mango bajo la mano
+test_s5_natural_clip01_t034.87.jpg,test,dudoso_oclusion_o_borde,tijeras y taza casi tapadas por el brazo y la mano
+test_s5_natural_clip01_t036.58.jpg,test,dudoso_oclusion_o_borde,destornillador bajo el brazo
+test_s5_natural_clip02_t016.18.jpg,test,dudoso_oclusion_o_borde,objetos amontonados y movidos por la mano
+test_s5_natural_clip02_t018.33.jpg,test,dudoso_oclusion_o_borde,"objetos amontonados: taza, destornillador y tijeras solapados"
+test_s5_natural_clip02_t020.49.jpg,test,dudoso_oclusion_o_borde,objetos amontonados
+test_s5_natural_clip02_t022.65.jpg,test,dudoso_oclusion_o_borde,objetos amontonados
+test_s5_natural_clip02_t024.80.jpg,test,dudoso_oclusion_o_borde,objetos amontonados
+test_s5_natural_clip02_t026.96.jpg,test,dudoso_oclusion_o_borde,objetos amontonados
+test_s5_natural_clip02_t033.43.jpg,test,dudoso_oclusion_o_borde,destornillador con el mango bajo la mano
+test_s5_natural_clip02_t046.37.jpg,test,dudoso_oclusion_o_borde,tijeras en la mano; la caja incluye la parte tapada
+test_s5_natural_clip03_t001.64.jpg,test,falsa_alarma_modelo,el modelo confunde el boligrafo con un destornillador
+test_s5_natural_clip03_t004.93.jpg,test,falsa_alarma_modelo,boligrafo confundido con destornillador
+test_s5_natural_clip03_t008.22.jpg,test,falsa_alarma_modelo,boligrafo confundido con destornillador
+test_s5_natural_clip03_t014.80.jpg,test,falsa_alarma_modelo,boligrafo confundido con destornillador
+test_s5_natural_clip04_t008.91.jpg,test,falsa_alarma_modelo,el modelo confunde las pinzas con un destornillador
+test_s5_natural_clip04_t012.87.jpg,test,falsa_alarma_modelo,cuchillo confundido con destornillador
+test_s5_natural_clip04_t014.85.jpg,test,falsa_alarma_modelo,cuchillo confundido con destornillador; y la mano sobre el vaso como tijeras
+test_s5_natural_clip04_t016.83.jpg,test,falsa_alarma_modelo,cuchillo confundido con destornillador
+test_s5_natural_clip04_t018.81.jpg,test,falsa_alarma_modelo,cuchillo confundido con destornillador
+test_s5_natural_clip05_t006.07.jpg,test,dudoso_oclusion_o_borde,"taza en la esquina, casi fuera de la imagen"
+test_s5_natural_clip05_t018.22.jpg,test,falsa_alarma_modelo,el modelo toma el brazo por un destornillador
+test_s5_natural_clip05_t025.50.jpg,test,dudoso_oclusion_o_borde,"destornillador bajo la mano, movido"
+test_s5_natural_clip05_t027.93.jpg,test,dudoso_oclusion_o_borde,"objeto en la mano, casi fuera por el borde derecho"
+test_s5_natural_clip05_t035.22.jpg,test,dudoso_oclusion_o_borde,"tijeras en la mano, cortadas por el borde inferior"
+train_s1_clip01_t026.42.jpg,train,error,"falta la taza de arriba, cortada por el borde pero con mas de la mitad visible"
+train_s1_clip01_t032.83.jpg,train,dudoso_oclusion_o_borde,"tijeras en la mano, medio tapadas"
+train_s2_lampara_clip02_t056.92.jpg,train,caja_holgada,la caja del destornillador incluye la mano
+train_s2_lampara_clip03_t083.79.jpg,train,error,las tijeras tienen una etiqueta de otra clase
+valid_s1_clip05_t005.37.jpg,valid,error,"falta la taza de arriba, cortada por el borde (ya detectado en la comprobacion de 30)"
+valid_s1_clip05_t006.90.jpg,valid,dudoso_oclusion_o_borde,tijeras casi tapadas por la mano
+valid_s1_clip05_t022.23.jpg,valid,falsa_alarma_modelo,deteccion parcial del destornillador; la etiqueta es correcta
+valid_s2_lampara_clip05_t012.45.jpg,valid,dudoso_oclusion_o_borde,"objeto fino junto a la mano, no se distingue bien"
+valid_s3_tenue_clip05_t000.97.jpg,valid,dudoso_oclusion_o_borde,objeto en la mano en el borde izquierdo
+valid_s4_manta_clip05_t019.71.jpg,valid,dudoso_oclusion_o_borde,taza medio tapada por el brazo
