@@ -18,3 +18,7 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+
+# Modelos entrenados y predicciones (se regeneran con los scripts)
+models/
+predictions/

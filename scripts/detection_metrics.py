@@ -173,6 +173,7 @@ def main():
             print(f"   {nom:15s} AP = {a:.4f}")
         salida[f"{u:.2f}"] = {"mAP": m, "AP": dict(zip(nombres, aps))}
     if args.json:
+        Path(args.json).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json).write_text(json.dumps(salida, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
