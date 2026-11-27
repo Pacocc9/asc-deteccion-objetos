@@ -11,6 +11,7 @@ Un **evento** es: una tijera, un destornillador o una taza queda **suelto fuera 
 - Un objeto que solo pasa por fuera en la mano no es un evento.
 - Un objeto **fuera del plano** (que la cámara no ve) no es un evento: solo cuenta lo que se ve en la imagen. Meterlo desde fuera del plano directamente a la bandeja no es un evento. Si lo dejas en el suelo dentro de la imagen y fuera de la bandeja 1 s o más, sí.
 - Si un objeto suelto fuera de la bandeja sale del plano, `fin_s` es el segundo en que deja de verse.
+- Objeto **a medias** sobre el borde: cuenta como fuera solo si **su punto central** (la mitad del objeto) está fuera de la bandeja. Con el 40 % dentro y el 60 % fuera, es un evento; con la mitad o más dentro, no lo es. Si no lo tienes claro, anótalo igualmente y escribe `borde` en la columna `nota`.
 - Si un clip no tiene ningún evento, escribe una fila con `objeto` vacío y nota `sin eventos`.
 - Basta con precisión de medio segundo.
 
