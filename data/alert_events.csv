@@ -1,10 +1,10 @@
 clip,reparto,objeto,inicio_s,fin_s,nota
-s1_clip05,valid,taza,3,14, 
+s1_clip05,valid,taza,3,14,
 s1_clip05,valid,destornillador,12,25,
 s2_lampara_clip05,valid,tijeras,18,35,
 s2_lampara_clip05,valid,taza,39,.3,
 s3_tenue_clip05,valid,destornillador,0,7.5,ya estaba fuera al empezar
-s3_tenue_clip05,valid,tiejras,12.6,28.7,
+s3_tenue_clip05,valid,tijeras,12.6,28.7,
 s3_tenue_clip05,valid,taza,25.1,36,
 s3_tenue_clip05,valid,destornillador,44.6,46.6,
 s4_manta_clip05,valid,taza,4.2,18.7,
@@ -14,7 +14,7 @@ s1_clip06,test,destornillador,12.2,29,
 s1_clip06,test,destornillador,42.1,50.7,
 s2_lampara_clip06,test,tijeras,12.2,23.3,
 s2_lampara_clip06,test,destornillador,44,53.4,
-s3_tenue_clip06,test,destornillador,11.7,37.9
+s3_tenue_clip06,test,destornillador,11.7,37.9,
 s3_tenue_clip06,test,taza,21.1,30.8,
 s4_manta_clip06,test,destornillador,8.3,20.7,
 s4_manta_clip06,test,destornillador,33.9,46.6,borde
