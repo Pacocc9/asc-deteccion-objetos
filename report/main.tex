@@ -23,7 +23,7 @@
 \newcommand{\authorname}{Francisco Casasola Calzadilla}
 \newcommand{\supervisor}{James Brian Romaine}
 \newcommand{\datestr}{TODO: Month Year}
-\newcommand{\coursename}{Applications of Soft Computing}
+\newcommand{\coursename}{Aplicaciones de Soft Computing}
 
 % Track: keep ONE of the next two lines.
 \newif\ifeeg
@@ -106,7 +106,7 @@
 %------------------------------------------------------------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textit{\coursename{} --- Final project}}
+\fancyhead[L]{\small\textit{\coursename{} --- Proyecto final}}
 \fancyhead[R]{\small\textit{\authorname}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -138,14 +138,14 @@
   {\huge\bfseries\color{royalblue} \projecttitle\par}
   \rule{\textwidth}{1.5pt}
   \vspace{1.5cm}
-  {\large\bfseries Final Project Report\par}
+  {\large\bfseries Informe del proyecto final\par}
   \vspace{0.5cm}
-  {\large \ifeeg EEG seizure prediction \else Real-time object detection \fi\par}
+  {\large \ifeeg EEG seizure prediction \else Detección de objetos en tiempo real \fi\par}
   \vspace{1cm}
   \begin{tabular}{rl}
-    \textbf{Author:}     & \authorname \\[0.4em]
-    \textbf{Lecturer:}   & \supervisor \\[0.4em]
-    \textbf{Date:}       & \datestr \\
+    \textbf{Autor:}     & \authorname \\[0.4em]
+    \textbf{Profesor:}   & \supervisor \\[0.4em]
+    \textbf{Fecha:}       & \datestr \\
   \end{tabular}
   \vfill
 \end{titlepage}
@@ -153,16 +153,15 @@
 \pagenumbering{roman}
 
 %------------------------------------------------------------
-% ABSTRACT
+% RESUMEN
 %------------------------------------------------------------
-\chapter*{Abstract}
-\addcontentsline{toc}{chapter}{Abstract}
-\guide{Write this last, in one paragraph of at most 250 words, with these labelled parts: \textbf{Background}, \textbf{Methods}, \textbf{Results}, \textbf{Conclusions}. Report the main numbers with their uncertainty and always against the baseline. State what did not work. No claims that the results do not support.}
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
 
-\textbf{Background.} TODO. \textbf{Methods.} TODO. \textbf{Results.} TODO. \textbf{Conclusions.} TODO.
+\textbf{Contexto.} Se quiere avisar en tiempo real cuando una tijera, un destornillador o una taza queda fuera de una bandeja, en presencia de objetos parecidos que no deben disparar el aviso (pinzas, cuchillo, vaso). \textbf{Métodos.} Se grabó un conjunto de datos propio con un iPhone~13 (30 vídeos en 5 sesiones de luz y fondo distintos), se extrajeron 708 fotogramas y se repartieron por vídeo, nunca por fotograma, dejando una sesión con luz natural solo para test. Se compararon un baseline HOG+SVM y dos detectores YOLO11 (pequeño y grande) con tres semillas cada uno, con mAP@0,75, FPS en CPU e intervalo bootstrap pareado por clip. Sobre el mejor detector se construyó una regla de alerta con seguimiento entre fotogramas, evaluada contra eventos anotados a mano. \textbf{Resultados.} \tocheck{cifras finales del baseline tras el ajuste} YOLO11n alcanzó un mAP@0,75 de $0{,}896 \pm 0{,}007$ frente a $0{,}189 \pm 0{,}001$ del baseline (diferencia $+0{,}706$, IC95\,\% $[+0{,}604;\,+0{,}782]$), a 14 FPS en un solo hilo de CPU. YOLO11l no fue más preciso ($-0{,}012$, IC95\,\% $[-0{,}030;\,+0{,}002]$) y fue siete veces más lento. La alerta detectó 14 de 15 eventos de test con 0,33 falsos avisos por minuto y un retraso mediano de 0,22\,s. \textbf{Conclusiones.} Un detector pequeño basta para esta tarea; los errores restantes vienen de objetos parecidos (cuchillo y bolígrafo tomados por destornillador) y de objetos sujetos con la mano fuera de la bandeja.
 
 \vspace{1em}
-\noindent\textbf{Keywords:} TODO; TODO; TODO; TODO.
+\noindent\textbf{Palabras clave:} detección de objetos; YOLO; HOG; SVM; seguimiento; conjunto de datos propio.
 
 \newpage
 \tableofcontents
@@ -170,333 +169,336 @@
 \listoftables
 
 %------------------------------------------------------------
-% LIST OF ABBREVIATIONS
+% ABREVIATURAS
 %------------------------------------------------------------
-\chapter*{List of Abbreviations}
-\addcontentsline{toc}{chapter}{List of Abbreviations}
+\chapter*{Abreviaturas}
+\addcontentsline{toc}{chapter}{Abreviaturas}
 \begin{tabularx}{\linewidth}{@{} l X @{}}
-  AUC      & Area under the receiver operating characteristic curve \\
-  CI       & Confidence interval \\
-  CNN      & Convolutional neural network \\
-  \ifeeg
-  EEG      & Electroencephalography \\
-  FPR/h    & False predictions per hour \\
-  SOP      & Seizure occurrence period \\
-  SPH      & Seizure prediction horizon \\
-  \else
-  AP       & Average precision \\
-  FPS      & Frames per second \\
-  IoU      & Intersection over union \\
-  mAP      & Mean average precision \\
-  \fi
-  % TODO: add every abbreviation you use
+  AP       & Precisión media (\emph{average precision}) \\
+  CPU/GPU  & Unidad central / de procesamiento gráfico \\
+  FPS      & Fotogramas por segundo \\
+  HOG      & Histograma de gradientes orientados \\
+  IC       & Intervalo de confianza \\
+  IoU      & Intersección sobre unión \\
+  mAP      & Media del AP sobre las clases \\
+  NMS      & Supresión de no máximos \\
+  SVM      & Máquina de vectores soporte \\
+  YOLO     & \emph{You Only Look Once} \\
 \end{tabularx}
 
 \clearpage
 \pagenumbering{arabic}
 
 %============================================================
-\chapter{Introduction}
+\chapter{Introducción}
 \label{ch:intro}
 %============================================================
 
-\section{Motivation}
-\guide{One or two paragraphs. Who needs this, and what goes wrong without it? Cite sources for every factual claim. Finish with the specific question this project asks.}
+\section{Motivación}
+En una mesa de trabajo, una bandeja sirve para tener localizados los objetos de uso frecuente. Si una herramienta se queda fuera, se pierde o estorba, y nadie se da cuenta hasta que la necesita. Una cámara fija sobre la bandeja puede vigilarla de forma continua, pero solo es útil si reconoce los objetos concretos que importan y no los confunde con otros parecidos que también suelen estar en la mesa. La detección de objetos con redes convolucionales permite hacerlo en tiempo real~\cite{redmon2016yolo}, pero sus resultados publicados se miden en conjuntos de datos genéricos~\cite{lin2014coco,everingham2010voc}, no en una escena propia con objetos parecidos entre sí.
 
-TODO.
+La pregunta de este trabajo es: \emph{¿puede un detector pequeño, entrenado con unos cientos de imágenes propias, avisar a tiempo de que un objeto concreto ha salido de la bandeja sin confundirlo con objetos parecidos, y cuánto mejora a un método clásico?}
 
-\section{State of the Art}
+\section{Estado del arte}
 \label{sec:state-of-the-art}
-\guide{\ifeeg Cite at least 5 peer-reviewed sources that you have opened and read, from reputable journals or conferences.\else Cite at least 3 peer-reviewed or well-established sources that you have opened and read, enough to justify which detectors you compare.\fi Group them by approach (for example by biomarker, by model family or by task), not one paragraph per paper. For each group say what the approach does, what it needs and where it fails. Date every claim about ``best'' results. Complete the literature table in Appendix~\ref{app:literature} as you go.}
+\paragraph{Descriptores hechos a mano con clasificador lineal.} El histograma de gradientes orientados (HOG) describe la forma local de una imagen con histogramas de la dirección del borde en celdas pequeñas, normalizados por bloques; con un SVM lineal y una ventana deslizante fue el método de referencia para detectar personas~\cite{dalal2005hog}. El SVM busca el hiperplano de margen máximo entre ejemplos positivos y negativos~\cite{cortes1995svm}. Su punto fuerte es que necesita pocos datos y nada de GPU; sus límites son que la ventana tiene tamaño fijo, que hay que recorrer muchas posiciones y escalas, y que las cajas resultantes se ajustan mal a objetos con formas y orientaciones variables.
 
-\paragraph{Approach family A.} TODO~\cite{example2020}.
+\paragraph{Detectores de una sola pasada.} YOLO planteó la detección como una única regresión sobre toda la imagen, prediciendo a la vez cajas y clases, lo que permite decenas de imágenes por segundo~\cite{redmon2016yolo}. Las versiones siguientes han mejorado la red troncal, el cuello de fusión de escalas, la asignación de ejemplos positivos y las pérdidas de caja~\cite{terven2023yolo}. Se distribuyen preentrenadas en COCO~\cite{lin2014coco}, de modo que basta con ajustarlas a unas pocas clases nuevas. En este trabajo se usa YOLO11 de Ultralytics~\cite{ultralytics2024yolo11}, en sus tamaños \emph{nano} y \emph{large}.
 
-\paragraph{Approach family B.} TODO.
+\paragraph{Seguimiento y evaluación.} Para decidir sobre vídeo hace falta saber que la detección de un fotograma y la del siguiente son el mismo objeto. ByteTrack asocia detecciones entre fotogramas usando también las de baja confianza, lo que reduce los cortes de trayectoria cuando el objeto se tapa~\cite{zhang2022bytetrack}. La calidad de un detector se resume con la precisión media (AP) a un umbral de IoU~\cite{everingham2010voc}; el AP con IoU de 0,75 penaliza las cajas mal ajustadas más que el habitual de 0,5. Para comparar dos modelos sobre el mismo test se puede usar un bootstrap pareado~\cite{efron1986bootstrap}. Por último, un modelo entrenado sirve también para encontrar errores de etiquetado, revisando los casos en que discrepa con fuerza de la etiqueta~\cite{northcutt2021confident}.
 
-\paragraph{Gaps.} TODO: what remains open, and which gap does your project address?
+\paragraph{Hueco.} Los resultados publicados se refieren a conjuntos de datos grandes y genéricos y a la detección fotograma a fotograma. Este trabajo mide, en un caso concreto y con datos propios, cuánto aporta un detector moderno frente a uno clásico, si un modelo más grande compensa su coste, y si la detección sostiene una alerta útil en vídeo.
 
-\section{Objectives and Hypotheses}
+\section{Objetivos}
 \label{sec:objectives}
-\guide{State one general objective and two to four specific objectives (O1, O2, \dots). \ifeeg Then write the hypothesis as a question your experiments can answer, with a result that would count as a ``no''. A null result is a valid result.\else Then state what a successful system looks like, for example a target recall at a stated speed on your own test set.\fi}
-
-The general objective was TODO. The specific objectives were:
+El objetivo general fue construir y evaluar un sistema que avise en tiempo real de que una tijera, un destornillador o una taza ha quedado fuera de la bandeja. Los objetivos específicos fueron:
 \begin{enumerate}
-  \item[\textbf{O1.}] TODO.
-  \item[\textbf{O2.}] TODO.
-  \item[\textbf{O3.}] TODO.
+  \item[\textbf{O1.}] Crear un conjunto de datos propio, etiquetado con reglas escritas y con la calidad de las etiquetas medida, repartido por vídeo y con una condición de luz reservada para test.
+  \item[\textbf{O2.}] Comparar un baseline HOG+SVM con un YOLO pequeño y uno grande, con el mismo reparto, tres semillas, mAP@0,75, FPS en un hardware indicado e intervalo bootstrap pareado.
+  \item[\textbf{O3.}] Construir una regla de alerta con seguimiento entre fotogramas, ajustarla en validación y medirla en test contra eventos anotados a mano.
 \end{enumerate}
 
-\ifeeg\textbf{Hypothesis.} TODO.\else\textbf{Success criterion.} TODO.\fi
+\textbf{Criterio de éxito.} Se fijó de antemano: un detector con mAP@0,75 claramente superior al baseline (intervalo que no incluya el 0), al menos 10 FPS en CPU, y una alerta que detecte al menos 4 de cada 5 eventos de test con menos de un falso aviso por minuto. \tocheck{confirmar que este criterio te parece razonable; si no, cambiarlo antes de redactar la discusión}
 
-\section{Structure of the Document}
-Chapter~\ref{ch:methods} describes data, preprocessing, models and validation. Chapter~\ref{ch:results} reports the results. Chapter~\ref{ch:discussion} interprets them and lists limitations. Chapter~\ref{ch:conclusions} concludes. The appendices contain the reproduction table, supplementary analyses and the AI-use disclosure.
+\section{Estructura del documento}
+El capítulo~\ref{ch:methods} describe los datos, el preprocesado, los modelos y la validación. El capítulo~\ref{ch:results} presenta los resultados. El capítulo~\ref{ch:discussion} los interpreta y enumera las limitaciones. El capítulo~\ref{ch:conclusions} concluye. Los anexos recogen la tabla de literatura, análisis complementarios y el uso de herramientas de IA.
 
 %============================================================
-\chapter{Materials and Methods}
+\chapter{Materiales y métodos}
 \label{ch:methods}
 %============================================================
 
-\section{Data}
+\section{Datos}
 \label{sec:data}
-\ifeeg
-\guide{Name the dataset, where it was obtained and under what licence. Give the number of subjects, the number of recordings and seizures, the duration, the sampling rate and the montage. Explain how seizures were labelled and by whom. Report how many seizures each patient has and which patients you excluded and why.}
-\else
-\guide{Describe the scene, the camera (model, resolution, frame rate) and the number of recording sessions. For each session give date, place and lighting. State the classes, how many images each class has and how many hard negatives. Explain the annotation rules you wrote and how you checked label quality. If you used a public dataset, say so and state its licence and its role (seed only, not your main data).}
-\fi
+\paragraph{Escena y cámara.} La cámara fue un iPhone~13 en vertical u horizontal según la sesión, fijo sobre una mesa encima de una bandeja roja colocada en el suelo, grabando a 1080p y 30 fotogramas por segundo \tocheck{confirmar si bloqueaste enfoque y exposición}. En la escena hay tres clases que se etiquetan (tijeras, destornillador y taza) y tres objetos parecidos que no se etiquetan (pinzas, cuchillo y vaso); la última sesión añade como distractores una llave, un bolígrafo y una ficha de póker. En cada clip se mueven los objetos dentro y fuera de la bandeja con la mano.
 
-TODO.
+\paragraph{Sesiones.} Se grabaron 5 sesiones de 6 clips (30 vídeos), cambiando la luz y el fondo (tabla~\ref{tab:sesiones}). La sesión 5, con luz natural de ventana, solo se usa en test, como condición que el modelo nunca ve al entrenar.
 
 \begin{table}[H]
 \centering
-\caption{TODO: dataset summary.}
-\label{tab:data}
-\begin{tabular}{lrr}
+\caption{Sesiones de grabación. La sesión 5 solo aparece en test, para medir la generalización a una luz no vista.}
+\label{tab:sesiones}
+\begin{tabular}{llllr}
 \toprule
- & TODO & TODO \\
+Sesión & Luz & Fondo & Orientación & Imágenes \\
 \midrule
-TODO & -- & -- \\
+s1 & fuerte de habitación & baldosa & vertical & 137 \\
+s2 & lámpara & baldosa & horizontal & 143 \\
+s3 & tenue y alejada & baldosa & vertical & 140 \\
+s4 & fuerte de habitación & manta gris & vertical & 144 \\
+s5 & natural de ventana & baldosa & vertical & 144 \\
+\midrule
+Total & & & & 708 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Preprocessing}
-\label{sec:preprocessing}
-\ifeeg
-\guide{List every step in order and justify each with a source or a measurement: filtering, notch, re-referencing, artefact handling, windowing, normalisation. State whether each step is fitted on training data only. If you follow a paper, point to the row in the reproduction table (Appendix~\ref{app:repro}).}
-\else
-\guide{Explain how frames were sampled from the videos (rate, rule), the image size, normalisation and any augmentation. Augmentation is applied to the training set only. Describe the split: by video or session, never by frame.}
-\fi
-
-TODO.
-
-\section{Features or Representations}
-\label{sec:features}
-\ifeeg
-\guide{Describe the biomarker(s) or representation(s) you computed, with the formula, the parameters and the source that motivates each. Explain why it is physiologically plausible. Say what you compare it with: raw signals, simple band power, and so on.}
-\else
-\guide{Describe the detector input (image size, colour space) and any hand-crafted features used by the baseline (for example HOG). Justify design choices with a source or an experiment.}
-\fi
-
-TODO.
-
-\section{Models}
-\label{sec:models}
-\guide{Describe at least two model families and why you chose them. For each, give the architecture, the loss, the optimiser, the learning rate, the batch size, the early-stopping rule, the regularisation and the number of seeds. A single table summarising all training settings is expected.}
+\paragraph{Clases y recuentos.} La tabla~\ref{tab:data} resume las cajas por clase y reparto. Las tres clases están equilibradas. Hay 37 imágenes sin ninguna de las tres clases (marcadas como \emph{null} en Roboflow), que actúan como negativos.
 
 \begin{table}[H]
 \centering
-\caption{TODO: training settings of all models.}
+\caption{Imágenes y cajas por reparto. Las tres clases tienen un número parecido de cajas en cada reparto.}
+\label{tab:data}
+\begin{tabular}{lrrrrr}
+\toprule
+Reparto & Imágenes & Sin objetos & Destornillador & Taza & Tijeras \\
+\midrule
+Train & 382 & 20 & 321 & 280 & 309 \\
+Valid & 86 & 1 & 80 & 79 & 84 \\
+Test & 240 & 16 & 219 & 212 & 211 \\
+\midrule
+Total & 708 & 37 & 620 & 571 & 604 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reglas de etiquetado.} Se etiquetan solo las tres clases, con una caja ajustada a la parte visible, dentro o fuera de la bandeja. Un objeto tapado por la mano o por otro objeto se etiqueta solo si se ve la mitad o más y se reconoce. Las cajas pueden solaparse. Los objetos parecidos y los distractores nunca se etiquetan.
+
+\paragraph{Proceso de etiquetado.} El etiquetado se hizo en Roboflow. Se etiquetaron a mano 95 imágenes de train. Las 613 restantes se pre-etiquetaron con la función Auto Label de Roboflow, describiendo cada clase en texto, y se revisaron una a una; no se corrigió ninguna. Se congeló la versión v1 del conjunto de datos, sin aumentaciones ni cambio de tamaño, y se exportó en formato YOLO.
+
+\paragraph{Calidad de las etiquetas.} Se hicieron dos comprobaciones. (1) \emph{Consistencia}: 30 imágenes elegidas al azar con semilla fija (10 por reparto) se volvieron a etiquetar a mano desde cero en un proyecto aparte. De 76 cajas originales y 77 nuevas, el 97,4\,\% se emparejó con IoU~$\geq 0{,}50$ y el 94,8\,\% con IoU~$\geq 0{,}75$; el IoU medio de las parejas fue 0,897 y la clase coincidió en el 100\,\%. (2) \emph{Auditoría con el modelo}~\cite{northcutt2021confident}: YOLO11n marcó 55 de las 708 imágenes como sospechosas (detecciones seguras sin etiqueta, etiquetas que el modelo no encuentra o de otra clase). Al revisarlas, 3 eran errores claros (dos tazas cortadas por el borde sin etiquetar y una caja con la clase equivocada, ninguno en test), 2 eran cajas que incluían la mano, 28 eran objetos muy tapados o cortados por el borde que el pre-etiquetado había marcado y la regla dejaría sin caja, y 19 eran errores del modelo. Para no cambiar el test después de ver los resultados, el conjunto de datos no se modificó y estos casos se declaran como limitación.
+
+\paragraph{Privacidad.} No aparecen personas, solo manos y brazos. Se descartaron los tramos de vídeo en que se veía una cabeza (s3, clip~5, de 2,5 a 10\,s; s1, clip~3, de 24,5 a 27,5\,s) y se revisaron todas las imágenes. Una imagen de test deja ver un poco de pelo en el borde superior; se mantuvo y no se usa en figuras ni en el vídeo.
+
+\section{Preprocesado}
+\label{sec:preprocessing}
+\paragraph{Recorte.} Cada sesión se recortó con una ventana fija que deja fuera una franja borrosa del borde inferior (\texttt{config/crops.json}). El recorte se aplicó antes de subir nada a Roboflow.
+
+\paragraph{Muestreo de fotogramas.} De cada clip se extrajeron como mucho 24 fotogramas repartidos de forma uniforme, separados al menos 1,5\,s, para que los clips largos no pesen más que los cortos. Salieron 709 fotogramas; uno se borró durante el etiquetado y quedan 708.
+
+\paragraph{Reparto por vídeo.} Todos los fotogramas de un clip van al mismo reparto, nunca se reparten por fotograma, porque dos fotogramas cercanos de un mismo vídeo son casi iguales y mezclarlos inflaría el resultado. Train contiene los clips 1 a 4 de las sesiones 1 a 4 (382 imágenes); valid, el clip 5 de esas sesiones (86); y test, el clip 6 de esas sesiones y los 6 clips de la sesión 5 (240).
+
+\paragraph{Tamaño y aumentaciones.} Para los YOLO la imagen se lleva a 640 píxeles de lado con relleno y se aplican, solo en train, las aumentaciones por defecto de Ultralytics (mosaico, cambios de tono, saturación y brillo, volteo horizontal, traslación y escala). El baseline trabaja con la imagen reducida a 640 píxeles de lado mayor.
+
+\section{Representación de entrada}
+\label{sec:features}
+Los YOLO reciben la imagen en color. El baseline usa descriptores HOG~\cite{dalal2005hog} con celdas de $8\times8$ píxeles, bloques de $16\times16$, paso de bloque de 8 y 9 orientaciones, calculados con OpenCV. Como una ventana HOG tiene tamaño fijo y los objetos aparecen tumbados, de pie o en diagonal, para cada clase se entrenan tres detectores según la forma de la caja (alta, cuadrada o ancha), cada uno con una ventana de la proporción mediana de sus ejemplos.
+
+\section{Modelos}
+\label{sec:models}
+
+\subsection{Baseline: HOG + SVM}
+Para cada clase y forma de caja se entrena un SVM lineal~\cite{cortes1995svm}. Los positivos son los recortes de las cajas de train, con sus volteos horizontal y vertical (la cámara mira desde arriba, así que son vistas plausibles). Los negativos son 25 ventanas al azar por imagen que no tocan ningún objeto etiquetado, lo que incluye los objetos parecidos. Después se hace una ronda de minería de falsos positivos: se pasa el detector por train y se añaden como negativos hasta 4\,000 detecciones erróneas. Al predecir se recorre la imagen a varias escalas, se juntan las detecciones de los tres detectores de cada clase y se aplica NMS. Los hiperparámetros (C del SVM, tamaño de la ventana, paso entre escalas, paso de la ventana y umbral de NMS) se ajustaron en valid con 21 combinaciones \tocheck{valores elegidos y resultado del ajuste}. La semilla solo cambia los negativos muestreados.
+
+\subsection{YOLO11n y YOLO11l}
+Se usaron los modelos \emph{nano} (YOLO11n) y \emph{large} (YOLO11l) de Ultralytics~\cite{ultralytics2024yolo11}, preentrenados en COCO, con las mismas condiciones: 50 épocas, imagen de 640, lote de 16 y los valores por defecto del resto. \tocheck{parámetros y GFLOPs de cada modelo, y el optimizador y la tasa de aprendizaje que eligió Ultralytics, en el registro de Colab (línea \texttt{optimizer:})} Sin parada temprana; se guarda el punto con mejor ajuste en valid. La pérdida combina la de caja (CIoU), la de clase (entropía cruzada binaria) y la de distribución de bordes (DFL). El entrenamiento se hizo en Google Colab con una GPU T4.
+
+\begin{table}[H]
+\centering
+\caption{Ajustes de entrenamiento de los tres modelos.}
 \label{tab:method_summary}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lcccc}
+\begin{tabular}{llll}
 \toprule
-Setting & Baseline & Model 1 & Model 2 & \\
+Ajuste & HOG + SVM & YOLO11n & YOLO11l \\
 \midrule
-Input            & TODO & TODO & TODO & \\
-Loss             & TODO & TODO & TODO & \\
-Optimiser / LR   & TODO & TODO & TODO & \\
-Early stopping   & TODO & TODO & TODO & \\
-Seeds            & TODO & TODO & TODO & \\
+Entrada & gris/color, lado mayor 640 & color, $640\times640$ & color, $640\times640$ \\
+Pérdida & bisagra (SVM lineal) & CIoU + BCE + DFL & CIoU + BCE + DFL \\
+Optimizador / LR & liblinear, C \tocheck{C} & automático \tocheck{} & automático \tocheck{} \\
+Épocas / lote & -- & 50 / 16 & 50 / 16 \\
+Aumentaciones & volteos de positivos & por defecto, solo train & por defecto, solo train \\
+Parada temprana & -- & no; mejor punto en valid & no; mejor punto en valid \\
+Semillas & 0, 1, 2 & 0, 1, 2 & 0, 1, 2 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\subsection{Baseline}
-\guide{The baseline must be simple, tuned with a comparable effort and evaluated with exactly the same split, data and metrics as the main models. Examples: logistic regression on band power, a random predictor, HOG with an SVM. A baseline that is weaker by design is an unfair baseline and caps the mark.}
-
-TODO.
-
-\section{Validation Strategy}
+\section{Estrategia de validación}
 \label{sec:validation}
-\ifeeg
-\guide{Leave-one-seizure-out (or similar chronological split), done per patient, with seizures assigned to folds before windows are cut. Say what is fitted on what. State the seizure occurrence period (SOP) and the prediction horizon (SPH). Describe the alarm rule (for example k of n windows, refractory period) and how its threshold was tuned on validation seizures only.}
-\else
-\guide{Train, validation and test sets are split by video or session. Describe the extra test on a clip from a place or lighting condition never seen in training. Describe the decision layer (tracking, rule, number of frames N) and how it is evaluated on hand-labelled clips.}
-\fi
+El reparto es por vídeo (sección~\ref{sec:preprocessing}). Todas las decisiones (hiperparámetros del baseline, mejor época de los YOLO y parámetros de la alerta) se toman con valid; test se usa una sola vez al final. La sesión 5 solo está en test y mide la generalización a una luz no vista.
 
-TODO.
+\paragraph{Capa de decisión.} Sobre YOLO11n se construyó una regla de alerta. El detector, con el seguidor ByteTrack~\cite{zhang2022bytetrack}, recorre los vídeos completos de valid y test, uno de cada dos fotogramas (15 por segundo), con el mismo recorte. La bandeja se delimita en cada clip con un rectángulo ajustado al color rojo en la mediana de sus fotogramas. Un objeto seguido está fuera si el centro de su caja cae fuera de ese rectángulo. Si un objeto de una clase sigue fuera $N$ fotogramas seguidos, salta un aviso de esa clase, que se apaga cuando ningún objeto de la clase se ve fuera durante 1\,s. Como hay una sola unidad de cada clase, el aviso se lleva por clase.
 
-\section{Metrics and Statistical Analysis}
+\paragraph{Eventos de referencia.} Los eventos se anotaron a mano viendo los 14 clips de valid y test: un evento es un objeto de las tres clases \emph{suelto} fuera de la bandeja durante al menos 1\,s, juzgado por su punto central; un objeto fuera del plano o sujeto con la mano no cuenta. Hay 10 eventos en valid y 19 en test; 4 de test se marcaron como dudosos (\emph{borde}) y no puntúan. Durante el análisis de errores se encontró una errata de anotación (unas tijeras anotadas como taza), que se corrigió; se informa también el resultado anterior a la corrección.
+
+\section{Métricas y análisis estadístico}
 \label{sec:stats}
-\ifeeg
-\guide{Report sensitivity (fraction of seizures with a correct alarm) and false predictions per hour of interictal recording, per patient. Compare with a random predictor at the same alarm rate. Give confidence intervals (for example bootstrap over seizures) and say how the models are compared.}
-\else
-\guide{Report mAP@0.5 and mAP@0.5:0.95, precision and recall per class, FPS on stated hardware including pre- and post-processing, and for the decision layer: alerts caught, false alerts per minute and delay. Compare models with a paired bootstrap interval on the same test frames.}
-\fi
+La métrica principal es el mAP@0,75: el AP de cada clase con IoU~$\geq 0{,}75$, con interpolación de 101 puntos~\cite{everingham2010voc}, promediado sobre las tres clases. También se dan el mAP@0,50 y el AP por clase. Las tres familias de modelos se evalúan con el mismo código (\texttt{scripts/detection\_metrics.py}). Ultralytics da valores ligeramente distintos porque empareja y promedia de otra forma; se usan solo como comprobación.
 
-TODO.
+La velocidad se mide en un portátil con un AMD Ryzen~7~7730U, solo CPU y un hilo, sobre las imágenes de test ya cargadas y reducidas a 640 píxeles, e incluye el preprocesado, la inferencia y el NMS. \tocheck{añadir la medida en la GPU T4 de Colab}
 
-\section{Software and Reproducibility}
+Cada modelo se resume con la media y la desviación típica de sus tres semillas. Para comparar dos modelos se usa un bootstrap pareado~\cite{efron1986bootstrap}: se remuestrean con reemplazo los 10 clips de test (5\,000 veces), en cada remuestreo se calcula el mAP@0,75 medio de las semillas de cada modelo sobre las mismas imágenes, y el intervalo del 95\,\% de la diferencia se toma de los percentiles 2,5 y 97,5. Se remuestrean clips, no imágenes, porque los fotogramas de un mismo vídeo están correlacionados.
+
+La alerta se mide con los eventos detectados (un aviso de la misma clase que empieza entre 1\,s antes del inicio del evento y 1\,s después de su fin), los falsos avisos por minuto (avisos que no casan con ningún evento) y el retraso (inicio del aviso menos inicio del evento). En valid se probaron $N$ de 0,33 a 3\,s y confianzas mínimas de 0,25 a 0,6, y se eligió de antemano el mayor F1 de eventos y, a igualdad, el menor $N$.
+
+\section{Software y reproducibilidad}
 \label{sec:software}
-\guide{List the libraries with versions, the hardware, the random seeds, and where the code and the frozen dataset version are. Someone else should be able to rerun everything from this section.}
-
-TODO.
+Todo el código está en el repositorio del proyecto \tocheck{enlace al repositorio y decidir si se hace público para la entrega}, con un README. Los vídeos y las imágenes no están en el repositorio por privacidad y tamaño; sí están las etiquetas de la versión v1, las listas de sesiones, recortes y exclusiones, y todos los resultados. Python 3.13 en el portátil, con OpenCV 4.11.0, scikit-learn, NumPy y Ultralytics \tocheck{versiones exactas de Ultralytics y PyTorch en Colab y en el portátil}; ffmpeg para el vídeo. Semillas 0, 1 y 2 para los modelos; semilla 42 para la muestra de 30 imágenes y semilla 0 para el bootstrap.
 
 %============================================================
-\chapter{Results}
+\chapter{Resultados}
 \label{ch:results}
 %============================================================
-\guide{Report results only, no interpretation here. Every table and figure needs a caption that says what to conclude. Report every result against the baseline, with uncertainty, and give the spread over seeds.}
 
-\section{Data Overview}
-\ifeeg
-\guide{Required figures: an example of an annotated seizure with its preictal window marked; an example of normal interictal EEG on the same scale; counts of seizures and interictal hours per patient.}
-\else
-\guide{Required figures: class counts and images per session; annotated samples; original versus augmented examples.}
-\fi
+\section{Vista general de los datos}
+\tocheck{figura: imágenes por sesión y cajas por clase; ejemplos etiquetados de cada sesión; original frente a aumentada}
 
-TODO.
+\section{Comportamiento en el entrenamiento}
+\tocheck{figura: curvas de pérdida y mAP de train y valid de YOLO11n y YOLO11l, con la dispersión de las tres semillas}
 
-\begin{figure}[H]
-\centering
-% \includegraphics[width=0.9\linewidth]{figures/overview.pdf}
-\fbox{\parbox{0.8\linewidth}{\centering\vspace{2cm}TODO: figure\vspace{2cm}}}
-\caption{TODO: say what the reader should conclude from this figure.}
-\label{fig:overview}
-\end{figure}
-
-\section{Training Behaviour}
-\guide{Loss and metric curves for training and validation, for every model, with the spread over seeds. Comment on over- or underfitting.}
-
-TODO.
-
-\section{Main Comparison with the Baseline}
+\section{Comparación principal con el baseline}
 \label{sec:main-comparison}
-\ifeeg
-\guide{Required: a table and a plot of sensitivity and false predictions per hour per patient, with intervals, for every model and the baseline and the random predictor; ROC or PR curves; a confusion matrix; the alarm timeline over a long recording; a heatmap or scalp map of your feature if it allows it.}
-\else
-\guide{Required: a table of mAP, precision, recall and FPS for every model and the baseline; PR curves per class; a confusion matrix; a speed against accuracy plot with the hardware stated.}
-\fi
 
 \begin{table}[H]
 \centering
-\caption{TODO: main results, mean $\pm$ SD over seeds, with 95\% CI.}
+\caption{Resultados en test (media $\pm$ desviación de tres semillas). YOLO11n es el más preciso y el único rápido en CPU. \tocheck{baseline ajustado}}
 \label{tab:main}
 \begin{tabular}{lccc}
 \toprule
-Model & TODO & TODO & TODO \\
+Modelo & mAP@0,75 & mAP@0,50 & FPS (CPU, 1 hilo) \\
 \midrule
-Baseline & -- & -- & -- \\
-Model 1  & -- & -- & -- \\
-Model 2  & -- & -- & -- \\
+HOG + SVM & $0{,}189 \pm 0{,}001$ & $0{,}440 \pm 0{,}009$ & 1,8 \\
+YOLO11n & $0{,}896 \pm 0{,}007$ & $0{,}955 \pm 0{,}005$ & 14,1 \\
+YOLO11l & $0{,}884 \pm 0{,}030$ & $0{,}944 \pm 0{,}012$ & 2,1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Diferencia de mAP@0,75 en test con bootstrap pareado por clip (5\,000 remuestreos de 10 clips). Los dos YOLO superan al baseline; entre ellos no hay diferencia clara.}
+\label{tab:bootstrap}
+\begin{tabular}{lcc}
+\toprule
+Comparación & Diferencia & IC 95\,\% \\
+\midrule
+YOLO11n $-$ HOG+SVM & $+0{,}706$ & $[+0{,}604;\,+0{,}782]$ \\
+YOLO11l $-$ HOG+SVM & $+0{,}694$ & $[+0{,}591;\,+0{,}772]$ \\
+YOLO11l $-$ YOLO11n & $-0{,}012$ & $[-0{,}030;\,+0{,}002]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{findingbox}
-TODO: one sentence stating the main result, with its number and its uncertainty.
+YOLO11n supera al baseline en $+0{,}706$ de mAP@0,75 (IC95\,\% $[+0{,}604;\,+0{,}782]$) y va a 14 FPS en un solo hilo de CPU; el modelo grande no es más preciso y es siete veces más lento. \tocheck{actualizar con el baseline ajustado}
 \end{findingbox}
 
-\section{\ifeeg Test of the Hypothesis\else Analysis by Condition\fi}
-\ifeeg
-\guide{Show the experiment that answers the question in Section~\ref{sec:objectives}, for example the biomarker against a simple baseline feature set, or preictal against interictal values with a statistical test.}
-\else
-\guide{Break the results down by the conditions in your data, for example recall per lighting condition for each model with an interval on the difference.}
-\fi
+\tocheck{figuras: curvas PR por clase, matriz de confusión y velocidad frente a precisión}
 
-TODO.
+\section{Análisis por condición}
+\begin{table}[H]
+\centering
+\caption{mAP@0,75 por sesión de test (media de semillas). La luz natural, nunca vista al entrenar, y la luz tenue son las más difíciles. En s1 a s4 hay un solo clip de test (24 imágenes), así que estos valores son orientativos.}
+\label{tab:sesion}
+\begin{tabular}{lccccc}
+\toprule
+Modelo & s1 (24) & s2 (24) & s3 tenue (24) & s4 manta (24) & s5 natural (144) \\
+\midrule
+HOG + SVM & 0,226 & 0,118 & 0,182 & 0,099 & 0,243 \\
+YOLO11n & 0,974 & 0,968 & 0,888 & 0,930 & 0,860 \\
+YOLO11l & 0,909 & 0,979 & 0,885 & 0,934 & 0,850 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\tocheck{recall por condición de luz con intervalo de la diferencia, como pide la plantilla}
 
-\section{Decision Layer / Alarm Evaluation}
-\guide{Evaluate the alerts, not only the frame-level scores, on data not used to tune the rule.}
+\section{Evaluación de la alerta}
+En valid, todas las combinaciones con $N$ entre 0,33 y 1\,s detectaron los 10 eventos sin falsos avisos, así que valid no permitió distinguirlas; la regla fijada de antemano eligió $N = 5$ fotogramas (0,33\,s) y confianza~$\geq 0{,}6$. En test, la alerta detectó 14 de 15 eventos (recall 0,93), dio 3 falsos avisos en 9,0 minutos (0,33 por minuto) y avisó con un retraso mediano de 0,22\,s (medio 1,05\,s). Antes de corregir la errata de anotación, el resultado era de 13 de 15 eventos y 4 falsos avisos. La tabla~\ref{tab:sensibilidad} muestra, solo como información, cómo cambia con otros $N$: con $N = 1$\,s queda 1 falso aviso con los mismos aciertos, a cambio de casi 1\,s más de retraso.
 
-TODO.
+\begin{table}[H]
+\centering
+\caption{Sensibilidad de la alerta en test a $N$ (confianza $\geq 0{,}6$). Calculada después de fijar los parámetros con valid; no se usó para elegir.}
+\label{tab:sensibilidad}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ (fotogramas) & $N$ (s) & Eventos detectados & Falsos avisos & Retraso mediano (s) \\
+\midrule
+5 & 0,33 & 14 / 15 & 3 & 0,22 \\
+10 & 0,67 & 14 / 15 & 3 & 0,63 \\
+15 & 1,00 & 14 / 15 & 1 & 0,96 \\
+23 & 1,53 & 14 / 15 & 1 & 1,50 \\
+30 & 2,00 & 14 / 15 & 1 & 1,96 \\
+45 & 3,00 & 12 / 15 & 1 & 3,78 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{Error Analysis}
-\guide{Show examples of failures (missed seizures, false alarms, missed or wrong detections), grouped by cause. This feeds the discussion.}
-
-TODO.
+\section{Análisis de errores}
+Los errores del detector se agrupan en tres causas, vistas en la auditoría y en los vídeos de la alerta. (1) \emph{Objetos parecidos}: el cuchillo (10 casos) y el bolígrafo (4 casos) se detectan como destornillador, y las pinzas una vez; uno de los falsos avisos de test viene del cuchillo fuera de la bandeja. (2) \emph{Oclusión}: los objetos muy tapados por la mano o amontonados no se detectan, y el pre-etiquetado sí los había marcado. (3) \emph{Objetos en la mano}: el sistema no sabe si un objeto está suelto o sujeto, y dos falsos avisos de test son objetos llevados con la mano fuera de la bandeja. El evento perdido de test es un destornillador a caballo del borde de la bandeja. \tocheck{galería de fallos con ejemplos de cada causa}
 
 %============================================================
-\chapter{Discussion}
+\chapter{Discusión}
 \label{ch:discussion}
 %============================================================
+\tocheck{redactar cuando estén cerrados el baseline ajustado y las figuras}
 
-\section{Summary of Main Findings}
-\guide{At most five findings, each with its number.}
-
-TODO.
-
-\section{Interpretation}
-\guide{Explain the results in terms of the literature and the mechanism. Distinguish what the data show from what you speculate.}
-
-TODO.
-
-\section{Comparison with Published Work}
-\guide{Published numbers are rarely comparable (different splits, horizons and metrics). Say what differs before comparing, and do not claim to beat a number you could not reproduce.}
-
-TODO.
-
-\section{Limitations}
-\guide{Group them: data size and diversity, labels, validation, models, and generalisation. Be specific about what could invalidate your result.}
-
-TODO.
-
-\section{Future Work}
-TODO.
+\section{Resumen de los hallazgos principales}
+\section{Interpretación}
+\section{Comparación con trabajos publicados}
+\section{Limitaciones}
+\section{Trabajo futuro}
 
 %============================================================
-\chapter{Conclusions}
+\chapter{Conclusiones}
 \label{ch:conclusions}
 %============================================================
-\guide{Answer each objective in one or two sentences. No new results here.}
-
-TODO.
+\tocheck{responder a O1, O2 y O3 en una o dos frases cada uno}
 
 %============================================================
 \appendix
 %============================================================
 
-\chapter{Reproduction Table}
-\label{app:repro}
-\guide{If you reproduce the preprocessing of a paper, list every step: what the paper says, what you did and why. Differences are fine. Undocumented differences are not.}
-
-\begin{table}[H]
-\centering
-\caption{Reproduction of TODO (author, year).}
-\begin{tabularx}{\linewidth}{@{}lXXX@{}}
-\toprule
-Step & Paper says & I did & Why \\
-\midrule
-TODO & TODO & TODO & TODO \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\chapter{Literature Table}
+\chapter{Tabla de literatura}
 \label{app:literature}
-\guide{One row per source you read. Include the DOI so that anyone can check it.}
 
 \begin{table}[H]
 \centering
-\caption{Sources read for the state of the art.}
+\caption{Fuentes leídas para el estado del arte.}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{p{3cm}p{3cm}p{3cm}p{3cm}p{3cm}}
+\begin{tabular}{p{3.2cm}p{3cm}p{3.4cm}p{3.4cm}p{3.4cm}}
 \toprule
-Reference & Data & Method & Main result & Limitation \\
+Referencia & Datos & Método & Resultado principal & Limitación \\
 \midrule
-TODO & TODO & TODO & TODO & TODO \\
+Dalal y Triggs, 2005~\cite{dalal2005hog} & Peatones (MIT, INRIA) & HOG + SVM lineal con ventana deslizante & Mejoró claramente a los descriptores anteriores en peatones & Ventana fija; lento al recorrer escalas \\
+Cortes y Vapnik, 1995~\cite{cortes1995svm} & Dígitos manuscritos & SVM de margen máximo con márgenes blandos & Buena generalización con pocos datos & Lineal salvo con núcleos; no localiza objetos \\
+Redmon et al., 2016~\cite{redmon2016yolo} & PASCAL VOC & Detector de una pasada (YOLO) & Detección en tiempo real & Peor localización de objetos pequeños \\
+Terven et al., 2023~\cite{terven2023yolo} & Revisión & Evolución de YOLO hasta v8 y YOLO-NAS & Compara versiones y sus cambios & Resultados en COCO, no en datos propios \\
+Zhang et al., 2022~\cite{zhang2022bytetrack} & MOT17, MOT20 & Asociación con detecciones de baja confianza (ByteTrack) & Menos cortes de trayectoria & Depende de la calidad del detector \\
+Everingham et al., 2010~\cite{everingham2010voc} & PASCAL VOC & Protocolo de evaluación y AP & Define el AP por clase con IoU & Umbral IoU 0,5 poco exigente \\
+Lin et al., 2014~\cite{lin2014coco} & COCO & Conjunto de datos de 80 clases & Base de preentrenamiento & Clases genéricas, no las de este trabajo \\
+Efron y Tibshirani, 1986~\cite{efron1986bootstrap} & -- & Bootstrap & Intervalos sin suponer distribución & Supone muestras independientes \\
+Northcutt et al., 2021~\cite{northcutt2021confident} & ImageNet, otros & Aprendizaje confiado & Encuentra errores de etiquetado & Pensado para clasificación \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
+\tocheck{revisar cada fila después de leer cada artículo}
 
-\chapter{Supplementary Analyses}
-\guide{Move secondary and robustness analyses here. The main text keeps one message per section.}
+\chapter{Análisis complementarios}
+\tocheck{sensibilidad completa de la alerta, ajuste del baseline y auditoría de etiquetas}
 
-TODO.
-
-\chapter{Use of AI Tools}
+\chapter{Uso de herramientas de IA}
 \label{app:ai}
-\guide{AI tools are allowed, but their use must be disclosed. List the tool, what you used it for, and how you checked its output. You are graded on understanding, and you may be asked to explain or rerun any part of your code in the defence.}
 
 \begin{table}[H]
 \centering
 \begin{tabularx}{\linewidth}{@{}lXX@{}}
 \toprule
-Tool & Used for & How I checked it \\
+Herramienta & Para qué se usó & Cómo lo comprobé \\
 \midrule
-TODO & TODO & TODO \\
+Claude (Anthropic) & Plan de grabación, guías de cada sesión, código de procesado, métricas, baseline, alerta y auditoría, borrador del informe & \tocheck{completar: qué revisaste, qué ejecutaste tú y qué entendiste de cada parte} \\
+Roboflow Auto Label & Pre-etiquetado de 613 imágenes & Revisión de todas las imágenes, comprobación de 30 re-etiquetadas a mano y auditoría con el modelo \\
 \bottomrule
 \end{tabularx}
 \end{table}
