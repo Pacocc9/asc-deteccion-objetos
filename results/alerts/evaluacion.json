@@ -1,0 +1,672 @@
+{
+  "paso_s": 0.06665859564164649,
+  "rejilla_valid": [
+    {
+      "N": 5,
+      "conf": 0.25,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 0.5985482752198115,
+      "retraso_media_s": 0.5080096558115248
+    },
+    {
+      "N": 5,
+      "conf": 0.4,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 0.5985482752198115,
+      "retraso_media_s": 0.5213414739933431
+    },
+    {
+      "N": 5,
+      "conf": 0.5,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 0.5985482752198115,
+      "retraso_media_s": 0.6213293674558127
+    },
+    {
+      "N": 5,
+      "conf": 0.6,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 0.631877187686654,
+      "retraso_media_s": 0.6613244972967489
+    },
+    {
+      "N": 10,
+      "conf": 0.25,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 0.931839326658144,
+      "retraso_media_s": 0.9277252527701849
+    },
+    {
+      "N": 10,
+      "conf": 0.4,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 0.931839326658144,
+      "retraso_media_s": 0.9477229305161678
+    },
+    {
+      "N": 10,
+      "conf": 0.5,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 0.931839326658144,
+      "retraso_media_s": 0.9477229305161678
+    },
+    {
+      "N": 10,
+      "conf": 0.6,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 0.9651682391249883,
+      "retraso_media_s": 0.9877180603571041
+    },
+    {
+      "N": 15,
+      "conf": 0.25,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 1.2651303780964782,
+      "retraso_media_s": 1.2610188158305402
+    },
+    {
+      "N": 15,
+      "conf": 0.4,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 1.2651303780964782,
+      "retraso_media_s": 1.281016493576523
+    },
+    {
+      "N": 15,
+      "conf": 0.5,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 1.2651303780964782,
+      "retraso_media_s": 1.281016493576523
+    },
+    {
+      "N": 15,
+      "conf": 0.6,
+      "eventos": 10,
+      "detectados": 10,
+      "perdidos": 0,
+      "recall": 1.0,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 1.2984592905633225,
+      "retraso_media_s": 1.3210116234174594
+    },
+    {
+      "N": 23,
+      "conf": 0.25,
+      "eventos": 10,
+      "detectados": 9,
+      "perdidos": 1,
+      "recall": 0.9,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.9473684210526316,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 1.8640318302387229,
+      "retraso_media_s": 1.8307096222150945
+    },
+    {
+      "N": 23,
+      "conf": 0.4,
+      "eventos": 10,
+      "detectados": 9,
+      "perdidos": 1,
+      "recall": 0.9,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.9473684210526316,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 1.8640318302387229,
+      "retraso_media_s": 1.8529292641550752
+    },
+    {
+      "N": 23,
+      "conf": 0.5,
+      "eventos": 10,
+      "detectados": 9,
+      "perdidos": 1,
+      "recall": 0.9,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.9473684210526316,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 1.8640318302387229,
+      "retraso_media_s": 1.8529292641550752
+    },
+    {
+      "N": 23,
+      "conf": 0.6,
+      "eventos": 10,
+      "detectados": 9,
+      "perdidos": 1,
+      "recall": 0.9,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.9473684210526316,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 1.9306896551724115,
+      "retraso_media_s": 1.8973682973116714
+    },
+    {
+      "N": 30,
+      "conf": 0.25,
+      "eventos": 10,
+      "detectados": 9,
+      "perdidos": 1,
+      "recall": 0.9,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.9473684210526316,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 2.330636604774533,
+      "retraso_media_s": 2.2973203669183406
+    },
+    {
+      "N": 30,
+      "conf": 0.4,
+      "eventos": 10,
+      "detectados": 9,
+      "perdidos": 1,
+      "recall": 0.9,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.9473684210526316,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 2.330636604774533,
+      "retraso_media_s": 2.3195400088583216
+    },
+    {
+      "N": 30,
+      "conf": 0.5,
+      "eventos": 10,
+      "detectados": 9,
+      "perdidos": 1,
+      "recall": 0.9,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.9473684210526316,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 2.330636604774533,
+      "retraso_media_s": 2.3195400088583216
+    },
+    {
+      "N": 30,
+      "conf": 0.6,
+      "eventos": 10,
+      "detectados": 9,
+      "perdidos": 1,
+      "recall": 0.9,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.9473684210526316,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 2.3972944297082215,
+      "retraso_media_s": 2.363979042014918
+    },
+    {
+      "N": 45,
+      "conf": 0.25,
+      "eventos": 10,
+      "detectados": 8,
+      "perdidos": 2,
+      "recall": 0.8,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.888888888888889,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 3.3957692307692255,
+      "retraso_media_s": 3.3516973057780914
+    },
+    {
+      "N": 45,
+      "conf": 0.4,
+      "eventos": 10,
+      "detectados": 8,
+      "perdidos": 2,
+      "recall": 0.8,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.888888888888889,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 3.3957692307692255,
+      "retraso_media_s": 3.3766944029605703
+    },
+    {
+      "N": 45,
+      "conf": 0.5,
+      "eventos": 10,
+      "detectados": 8,
+      "perdidos": 2,
+      "recall": 0.8,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.888888888888889,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 3.3957692307692255,
+      "retraso_media_s": 3.3766944029605703
+    },
+    {
+      "N": 45,
+      "conf": 0.6,
+      "eventos": 10,
+      "detectados": 8,
+      "perdidos": 2,
+      "recall": 0.8,
+      "falsos": 0,
+      "falsos_por_min": 0.0,
+      "precision": 1.0,
+      "f1": 0.888888888888889,
+      "minutos": 2.8274350672215602,
+      "retraso_mediana_s": 3.42909814323607,
+      "retraso_media_s": 3.426688315261741
+    }
+  ],
+  "elegido": {
+    "N": 5,
+    "conf": 0.6,
+    "segundos": 0.33329297820823245
+  },
+  "valid": {
+    "N": 5,
+    "conf": 0.6,
+    "eventos": 10,
+    "detectados": 10,
+    "perdidos": 0,
+    "recall": 1.0,
+    "falsos": 0,
+    "falsos_por_min": 0.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "minutos": 2.8274350672215602,
+    "retraso_mediana_s": 0.631877187686654,
+    "retraso_media_s": 0.6613244972967489,
+    "por_clip": {
+      "s1_clip05": {
+        "detectados": 2,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "taza",
+            3.53,
+            15.0
+          ],
+          [
+            "destornillador",
+            13.93,
+            25.0
+          ]
+        ]
+      },
+      "s2_lampara_clip05": {
+        "detectados": 2,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "tijeras",
+            18.73,
+            35.53
+          ],
+          [
+            "taza",
+            39.79,
+            54.33
+          ]
+        ]
+      },
+      "s3_tenue_clip05": {
+        "detectados": 4,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "destornillador",
+            0.27,
+            3.2
+          ],
+          [
+            "tijeras",
+            13.4,
+            29.66
+          ],
+          [
+            "taza",
+            25.4,
+            36.2
+          ],
+          [
+            "destornillador",
+            44.79,
+            46.59
+          ]
+        ]
+      },
+      "s4_manta_clip05": {
+        "detectados": 2,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "taza",
+            5.27,
+            19.2
+          ],
+          [
+            "destornillador",
+            20.53,
+            41.13
+          ]
+        ]
+      }
+    }
+  },
+  "test": {
+    "N": 5,
+    "conf": 0.6,
+    "eventos": 15,
+    "detectados": 13,
+    "perdidos": 2,
+    "recall": 0.8666666666666667,
+    "falsos": 4,
+    "falsos_por_min": 0.4465335662484335,
+    "precision": 0.7647058823529411,
+    "f1": 0.8125,
+    "minutos": 8.9578932074606,
+    "retraso_mediana_s": 0.19858608893956742,
+    "retraso_media_s": 1.1035503891562124,
+    "por_clip": {
+      "s1_clip06": {
+        "detectados": 2,
+        "perdidos": 1,
+        "falsos": 0,
+        "avisos": [
+          [
+            "taza",
+            4.87,
+            18.8
+          ],
+          [
+            "destornillador",
+            41.86,
+            50.26
+          ]
+        ]
+      },
+      "s2_lampara_clip06": {
+        "detectados": 2,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "tijeras",
+            12.4,
+            22.6
+          ],
+          [
+            "destornillador",
+            44.33,
+            53.13
+          ]
+        ]
+      },
+      "s3_tenue_clip06": {
+        "detectados": 2,
+        "perdidos": 0,
+        "falsos": 1,
+        "avisos": [
+          [
+            "taza",
+            23.6,
+            31.46
+          ],
+          [
+            "destornillador",
+            11.87,
+            39.46
+          ],
+          [
+            "destornillador",
+            40.26,
+            42.06
+          ]
+        ]
+      },
+      "s4_manta_clip06": {
+        "detectados": 1,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "destornillador",
+            8.53,
+            21.06
+          ]
+        ]
+      },
+      "s5_natural_clip01": {
+        "detectados": 1,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "destornillador",
+            6.13,
+            21.33
+          ],
+          [
+            "destornillador",
+            22.06,
+            29.0
+          ]
+        ]
+      },
+      "s5_natural_clip02": {
+        "detectados": 0,
+        "perdidos": 0,
+        "falsos": 1,
+        "avisos": [
+          [
+            "tijeras",
+            42.46,
+            43.93
+          ],
+          [
+            "destornillador",
+            36.53,
+            51.79
+          ]
+        ]
+      },
+      "s5_natural_clip03": {
+        "detectados": 0,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "tijeras",
+            48.06,
+            49.06
+          ],
+          [
+            "tijeras",
+            57.26,
+            59.13
+          ],
+          [
+            "tijeras",
+            67.33,
+            69.26
+          ],
+          [
+            "destornillador",
+            0.27,
+            73.19
+          ]
+        ]
+      },
+      "s5_natural_clip04": {
+        "detectados": 0,
+        "perdidos": 0,
+        "falsos": 1,
+        "avisos": [
+          [
+            "destornillador",
+            13.47,
+            22.6
+          ]
+        ]
+      },
+      "s5_natural_clip05": {
+        "detectados": 3,
+        "perdidos": 0,
+        "falsos": 0,
+        "avisos": [
+          [
+            "taza",
+            7.07,
+            10.13
+          ],
+          [
+            "tijeras",
+            37.13,
+            53.99
+          ],
+          [
+            "taza",
+            10.53,
+            58.26
+          ],
+          [
+            "destornillador",
+            21.2,
+            58.26
+          ]
+        ]
+      },
+      "s5_natural_clip06": {
+        "detectados": 2,
+        "perdidos": 1,
+        "falsos": 1,
+        "avisos": [
+          [
+            "destornillador",
+            9.13,
+            21.2
+          ],
+          [
+            "taza",
+            29.4,
+            40.86
+          ],
+          [
+            "tijeras",
+            44.46,
+            47.73
+          ]
+        ]
+      }
+    }
+  }
+}
