@@ -9,6 +9,8 @@ Un **evento** es: una tijera, un destornillador o una taza queda **suelto fuera 
 - Si un objeto ya está fuera al empezar el vídeo, `inicio_s` = 0.
 - Los objetos parecidos (pinzas, cuchillo, vaso, llave, bolígrafo, ficha) no cuentan.
 - Un objeto que solo pasa por fuera en la mano no es un evento.
+- Un objeto **fuera del plano** (que la cámara no ve) no es un evento: solo cuenta lo que se ve en la imagen. Meterlo desde fuera del plano directamente a la bandeja no es un evento. Si lo dejas en el suelo dentro de la imagen y fuera de la bandeja 1 s o más, sí.
+- Si un objeto suelto fuera de la bandeja sale del plano, `fin_s` es el segundo en que deja de verse.
 - Si un clip no tiene ningún evento, escribe una fila con `objeto` vacío y nota `sin eventos`.
 - Basta con precisión de medio segundo.
 
