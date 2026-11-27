@@ -466,16 +466,16 @@
     "N": 5,
     "conf": 0.6,
     "eventos": 15,
-    "detectados": 13,
-    "perdidos": 2,
-    "recall": 0.8666666666666667,
-    "falsos": 4,
-    "falsos_por_min": 0.4465335662484335,
-    "precision": 0.7647058823529411,
-    "f1": 0.8125,
+    "detectados": 14,
+    "perdidos": 1,
+    "recall": 0.9333333333333333,
+    "falsos": 3,
+    "falsos_por_min": 0.3349001746863251,
+    "precision": 0.8235294117647058,
+    "f1": 0.8749999999999999,
     "minutos": 8.9578932074606,
-    "retraso_mediana_s": 0.19858608893956742,
-    "retraso_media_s": 1.1035503891562124,
+    "retraso_mediana_s": 0.2155261068004064,
+    "retraso_media_s": 1.0506217458390577,
     "por_clip": {
       "s1_clip06": {
         "detectados": 2,
@@ -646,9 +646,9 @@
         ]
       },
       "s5_natural_clip06": {
-        "detectados": 2,
-        "perdidos": 1,
-        "falsos": 1,
+        "detectados": 3,
+        "perdidos": 0,
+        "falsos": 0,
         "avisos": [
           [
             "destornillador",

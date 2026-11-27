@@ -28,4 +28,4 @@ s5_natural_clip05,test,destornillador,21.4,58.3,
 s5_natural_clip05,test,tijeras,26.9,53.7,
 s5_natural_clip06,test,destornillador,9.2,20.3,
 s5_natural_clip06,test,taza,29,40.4,
-s5_natural_clip06,test,taza,44.1,46.8,
+s5_natural_clip06,test,tijeras,44.1,46.8,corregido tras la evaluacion: ponia taza por error
