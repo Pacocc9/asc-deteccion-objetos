@@ -34,11 +34,14 @@ MODELOS = RAIZ / "models"
 PREDICCIONES = RAIZ / "predictions"
 
 LADO_MAX = 640          # las imágenes se reducen a este lado mayor
-AREA_VENTANA = 64 * 64  # área aproximada de la ventana HOG
+LADO_VENTANA = 64       # la ventana HOG tiene un área de LADO_VENTANA^2 píxeles (valor por defecto)
 MIN_POSITIVOS = 12      # mínimo de recortes para entrenar un detector
 NEG_POR_IMAGEN = 25
 MAX_NEG_DUROS = 4000
-C_SVM = 0.01
+C_SVM = 0.01            # regularización del SVM (valor por defecto)
+ESCALA = 1.1            # paso entre escalas de la pirámide al predecir
+PASO_VENTANA = 8        # desplazamiento de la ventana al predecir, en píxeles
+UMBRAL_NMS = 0.4
 GRUPOS = (("alta", 0.0, 0.7), ("cuadrada", 0.7, 1.4), ("ancha", 1.4, 99.0))
 
 
@@ -151,8 +154,8 @@ def configurar_detector(hog, w, b):
     hog.setSVMDetector(np.concatenate([w, [b]]).astype(np.float32))
 
 
-def detectar(hog, img, umbral, escala=1.1):
-    rects, pesos = hog.detectMultiScale(img, hitThreshold=umbral, winStride=(8, 8),
+def detectar(hog, img, umbral, escala=ESCALA, paso=PASO_VENTANA):
+    rects, pesos = hog.detectMultiScale(img, hitThreshold=umbral, winStride=(paso, paso),
                                         padding=(0, 0), scale=escala, groupThreshold=0)
     if len(rects) == 0:
         return np.zeros((0, 4)), np.zeros(0)
@@ -189,13 +192,14 @@ def cmd_train(args):
                 print(f"{nombre}/{gnombre}: solo {len(ars)} ejemplos, se omite")
                 continue
             ar = float(np.median(ars))
-            ventana = (redondea8(np.sqrt(AREA_VENTANA * ar)), redondea8(np.sqrt(AREA_VENTANA / ar)))
+            area = args.lado ** 2
+            ventana = (redondea8(np.sqrt(area * ar)), redondea8(np.sqrt(area / ar)))
             hog = hog_para(ventana)
             pos = positivos(datos, clase, g, ventana)
             neg = negativos_al_azar(datos, ventana, rng, NEG_POR_IMAGEN)
             X = np.concatenate([descriptores(hog, pos), descriptores(hog, neg)])
             y = np.concatenate([np.ones(len(pos)), np.zeros(len(neg))])
-            svm = LinearSVC(C=C_SVM, max_iter=5000, random_state=args.seed).fit(X, y)
+            svm = LinearSVC(C=args.C, max_iter=5000, random_state=args.seed).fit(X, y)
             # una ronda de falsos positivos "duros"
             configurar_detector(hog, svm.coef_[0], svm.intercept_[0])
             duros = []
@@ -213,31 +217,31 @@ def cmd_train(args):
             if duros:
                 X = np.concatenate([X, descriptores(hog, duros)])
                 y = np.concatenate([y, np.zeros(len(duros))])
-                svm = LinearSVC(C=C_SVM, max_iter=5000, random_state=args.seed).fit(X, y)
+                svm = LinearSVC(C=args.C, max_iter=5000, random_state=args.seed).fit(X, y)
             print(f"{nombre}/{gnombre}: ventana {ventana}, {len(pos)} positivos, "
                   f"{len(neg)} negativos, {len(duros)} negativos duros")
             detectores.append({"clase": clase, "grupo": gnombre, "ventana": ventana,
                                "w": svm.coef_[0].astype(np.float32),
                                "b": float(svm.intercept_[0])})
     MODELOS.mkdir(exist_ok=True)
-    destino = MODELOS / f"hog_svm_seed{args.seed}.joblib"
+    destino = MODELOS / f"hog_svm{args.tag}_seed{args.seed}.joblib"
     joblib.dump({"detectores": detectores, "nombres": nombres, "seed": args.seed,
-                 "lado_max": LADO_MAX}, destino)
+                 "lado_max": LADO_MAX, "C": args.C, "lado_ventana": args.lado}, destino)
     print("Modelo guardado en", destino)
 
 
-def predecir_imagen(modelo, hogs, img, umbral):
+def predecir_imagen(modelo, hogs, img, umbral, escala=ESCALA, paso=PASO_VENTANA, umbral_nms=UMBRAL_NMS):
     h, w = img.shape[:2]
     por_clase = {}
     for det, hog in zip(modelo["detectores"], hogs):
-        cajas, pesos = detectar(hog, img, umbral)
+        cajas, pesos = detectar(hog, img, umbral, escala, paso)
         if len(cajas):
             por_clase.setdefault(det["clase"], []).append((cajas, pesos))
     salida = []
     for clase, trozos in por_clase.items():
         cajas = np.concatenate([t[0] for t in trozos])
         pesos = np.concatenate([t[1] for t in trozos])
-        for i in nms(cajas, pesos):
+        for i in nms(cajas, pesos, umbral_nms):
             x1, y1, x2, y2 = cajas[i]
             x1, y1, x2, y2 = max(0, x1), max(0, y1), min(w, x2), min(h, y2)
             salida.append((clase, float(1 / (1 + np.exp(-pesos[i]))),
@@ -247,19 +251,19 @@ def predecir_imagen(modelo, hogs, img, umbral):
 
 def cmd_predict(args):
     cv2.setNumThreads(args.hilos)
-    modelo = joblib.load(MODELOS / f"hog_svm_seed{args.seed}.joblib")
+    modelo = joblib.load(MODELOS / f"hog_svm{args.tag}_seed{args.seed}.joblib")
     hogs = []
     for det in modelo["detectores"]:
         hog = hog_para(tuple(det["ventana"]))
         configurar_detector(hog, det["w"], det["b"])
         hogs.append(hog)
     datos = cargar_reparto(args.frames, args.split)
-    salida = PREDICCIONES / f"hog_svm_seed{args.seed}" / args.split
+    salida = PREDICCIONES / f"hog_svm{args.tag}_seed{args.seed}" / args.split
     salida.mkdir(parents=True, exist_ok=True)
     tiempos = []
     for k, img, _ in datos:
         t0 = time.perf_counter()
-        filas = predecir_imagen(modelo, hogs, img, args.umbral)
+        filas = predecir_imagen(modelo, hogs, img, args.umbral, args.escala, args.paso_ventana, args.nms)
         tiempos.append(time.perf_counter() - t0)
         (salida / f"{k}.txt").write_text(
             "".join(f"{c} {conf:.5f} {x:.6f} {y:.6f} {w:.6f} {h:.6f}\n" for c, conf, x, y, w, h in filas))
@@ -267,10 +271,11 @@ def cmd_predict(args):
     t = np.array(tiempos[1:] if len(tiempos) > 1 else tiempos)
     resumen = {"imagenes": len(datos), "ms_por_imagen": float(t.mean() * 1000),
                "fps": float(1 / t.mean()), "hilos": args.hilos, "lado_max": LADO_MAX,
+               "escala": args.escala, "paso_ventana": args.paso_ventana, "nms": args.nms,
                "nota": "Solo CPU. Incluye leer la imagen ya cargada, HOG, SVM y NMS."}
     resultados = RAIZ / "results"
     resultados.mkdir(exist_ok=True)
-    (resultados / f"hog_svm_seed{args.seed}_{args.split}_velocidad.json").write_text(
+    (resultados / f"hog_svm{args.tag}_seed{args.seed}_{args.split}_velocidad.json").write_text(
         json.dumps(resumen, indent=2))
     print(f"{len(datos)} imágenes -> {salida}")
     print(f"Velocidad: {resumen['ms_por_imagen']:.0f} ms/imagen = {resumen['fps']:.2f} FPS (CPU, {args.hilos} hilos)")
@@ -284,11 +289,17 @@ def main():
     comun.add_argument("--frames", required=True, help="carpeta con train/, valid/ y test/")
     comun.add_argument("--seed", type=int, default=0)
     comun.add_argument("--hilos", type=int, default=1, help="hilos de OpenCV (1 = medida justa de FPS)")
+    comun.add_argument("--tag", default="", help="sufijo del nombre del modelo (para probar ajustes)")
     p = sub.add_parser("train", parents=[comun])
+    p.add_argument("--C", type=float, default=C_SVM)
+    p.add_argument("--lado", type=int, default=LADO_VENTANA, help="lado de la ventana HOG cuadrada equivalente")
     p.set_defaults(func=cmd_train)
     p = sub.add_parser("predict", parents=[comun])
     p.add_argument("--split", default="test", choices=["train", "valid", "test"])
     p.add_argument("--umbral", type=float, default=-0.5, help="umbral mínimo del SVM")
+    p.add_argument("--escala", type=float, default=ESCALA)
+    p.add_argument("--paso-ventana", type=int, default=PASO_VENTANA)
+    p.add_argument("--nms", type=float, default=UMBRAL_NMS)
     p.set_defaults(func=cmd_predict)
     args = ap.parse_args()
     args.func(args)
