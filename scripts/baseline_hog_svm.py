@@ -34,14 +34,14 @@ MODELOS = RAIZ / "models"
 PREDICCIONES = RAIZ / "predictions"
 
 LADO_MAX = 640          # las imágenes se reducen a este lado mayor
-LADO_VENTANA = 64       # la ventana HOG tiene un área de LADO_VENTANA^2 píxeles (valor por defecto)
+LADO_VENTANA = 80       # la ventana HOG tiene un área de LADO_VENTANA^2 píxeles (ajustado en valid)
 MIN_POSITIVOS = 12      # mínimo de recortes para entrenar un detector
 NEG_POR_IMAGEN = 25
 MAX_NEG_DUROS = 4000
-C_SVM = 0.01            # regularización del SVM (valor por defecto)
-ESCALA = 1.1            # paso entre escalas de la pirámide al predecir
-PASO_VENTANA = 8        # desplazamiento de la ventana al predecir, en píxeles
-UMBRAL_NMS = 0.4
+C_SVM = 0.01            # regularización del SVM (ajustado en valid)
+ESCALA = 1.05           # paso entre escalas de la pirámide al predecir (ajustado en valid)
+PASO_VENTANA = 8        # desplazamiento de la ventana al predecir, en píxeles (ajustado en valid)
+UMBRAL_NMS = 0.5        # (ajustado en valid; ver results/hog_svm_ajuste_valid.json)
 GRUPOS = (("alta", 0.0, 0.7), ("cuadrada", 0.7, 1.4), ("ancha", 1.4, 99.0))
 
 
