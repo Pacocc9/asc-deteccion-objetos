@@ -25,3 +25,6 @@ __pycache__/
 models/
 predictions/
 audit/
+
+# Velocidades intermedias del ajuste del baseline (el resumen esta en results/hog_svm_ajuste_valid.json)
+results/hog_svm_C*_velocidad.json
