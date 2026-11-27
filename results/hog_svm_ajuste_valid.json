@@ -244,6 +244,20 @@
     "paso_ventana": 8,
     "nms": 0.5,
     "mAP75_valid": 0.41899148584826157,
-    "fps": 1.7270861211680615
+    "fps": 1.7270861211680615,
+    "nota": "Ventana de 80 px confirmada como optimo: 96 px da 0.382 y 112 px da 0.331 en valid"
+  },
+  "fase3_ventanas_mayores": {
+    "nota": "Ampliacion tras ver que el mejor lado (80) estaba en el borde de la rejilla; C=0.01, escala 1.05, paso 8, NMS 0.5",
+    "resultados": [
+      {
+        "lado": 96,
+        "mAP75_valid": 0.3819
+      },
+      {
+        "lado": 112,
+        "mAP75_valid": 0.3313
+      }
+    ]
   }
 }
