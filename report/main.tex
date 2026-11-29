@@ -158,7 +158,7 @@
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
 
-\textbf{Contexto.} Se quiere avisar en tiempo real cuando una tijera, un destornillador o una taza queda fuera de una bandeja, en presencia de objetos parecidos que no deben disparar el aviso (pinzas, cuchillo, vaso). \textbf{Métodos.} Se grabó un conjunto de datos propio con un iPhone~13 (30 vídeos en 5 sesiones de luz y fondo distintos), se extrajeron 708 fotogramas y se repartieron por vídeo, nunca por fotograma, dejando una sesión con luz natural solo para test. Se compararon un baseline HOG+SVM y dos detectores YOLO11 (pequeño y grande) con tres semillas cada uno, con mAP@0,75, FPS en CPU e intervalo bootstrap pareado por clip. Sobre el mejor detector se construyó una regla de alerta con seguimiento entre fotogramas, evaluada contra eventos anotados a mano. \textbf{Resultados.} YOLO11n alcanzó un mAP@0,75 de $0{,}896 \pm 0{,}007$ frente a $0{,}237 \pm 0{,}004$ del baseline ajustado (diferencia $+0{,}659$, IC95\,\% $[+0{,}577;\,+0{,}714]$), a 14 FPS en un solo hilo de CPU frente a 0,4 FPS del baseline. YOLO11l no fue más preciso ($-0{,}012$, IC95\,\% $[-0{,}030;\,+0{,}002]$) y fue siete veces más lento. La alerta detectó 14 de 15 eventos de test con 0,33 falsos avisos por minuto y un retraso mediano de 0,22\,s. \textbf{Conclusiones.} Un detector pequeño basta para esta tarea; los errores restantes vienen de objetos parecidos (cuchillo y bolígrafo tomados por destornillador) y de objetos sujetos con la mano fuera de la bandeja.
+\textbf{Contexto.} Se quiere avisar en tiempo real cuando una tijera, un destornillador o una taza queda fuera de una bandeja, en presencia de objetos parecidos que no deben disparar el aviso (pinzas, cuchillo, vaso). \textbf{Métodos.} Se grabó un conjunto de datos propio con un iPhone~13 (30 vídeos en 5 sesiones de luz y fondo distintos), se extrajeron 708 fotogramas y se repartieron por vídeo, nunca por fotograma, dejando una sesión con luz natural solo para test. Se compararon un baseline HOG+SVM y dos detectores YOLO11 (pequeño y grande) con tres semillas cada uno, con mAP@0,75, FPS en CPU e intervalo bootstrap pareado por clip. Sobre el mejor detector se construyó una regla de alerta con seguimiento entre fotogramas, evaluada contra eventos anotados a mano. \textbf{Resultados.} YOLO11n alcanzó un mAP@0,75 de $0{,}896 \pm 0{,}007$ frente a $0{,}236 \pm 0{,}004$ del baseline ajustado (diferencia $+0{,}659$, IC95\,\% $[+0{,}577;\,+0{,}714]$), a 14 FPS en un solo hilo de CPU frente a 0,4 FPS del baseline. YOLO11l no fue más preciso ($-0{,}012$, IC95\,\% $[-0{,}030;\,+0{,}002]$) y fue siete veces más lento. La alerta detectó 14 de 15 eventos de test con 0,33 falsos avisos por minuto y un retraso mediano de 0,22\,s. \textbf{Conclusiones.} Un detector pequeño basta para esta tarea; los errores restantes vienen de objetos parecidos (cuchillo y bolígrafo tomados por destornillador) y de objetos sujetos con la mano fuera de la bandeja.
 
 \vspace{1em}
 \noindent\textbf{Palabras clave:} detección de objetos; YOLO; HOG; SVM; seguimiento; conjunto de datos propio.
@@ -352,7 +352,22 @@ Todo el código está en el repositorio del proyecto \tocheck{enlace al reposito
 %============================================================
 
 \section{Vista general de los datos}
-\tocheck{figura: imágenes por sesión y cajas por clase; ejemplos etiquetados de cada sesión; original frente a aumentada}
+La figura~\ref{fig:reparto} muestra cómo se reparten las imágenes de cada sesión y la figura~\ref{fig:muestras}, un ejemplo etiquetado de cada una. Los recuentos por clase están en la tabla~\ref{tab:data}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/reparto_sesiones.pdf}
+\caption{Imágenes por sesión y reparto. Las sesiones 1 a 4 aportan train, valid y test con el mismo peso; la sesión 5 (luz natural) solo aparece en test.}
+\label{fig:reparto}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/muestras_etiquetadas.jpg}
+\caption{Un ejemplo etiquetado de cada sesión. Solo llevan caja las tres clases; las pinzas, el cuchillo, el vaso y los distractores de la sesión 5 no.}
+\label{fig:muestras}
+\end{figure}
+\tocheck{figura: original frente a aumentada}
 
 \section{Comportamiento en el entrenamiento}
 \tocheck{figura: curvas de pérdida y mAP de train y valid de YOLO11n y YOLO11l, con la dispersión de las tres semillas}
@@ -368,7 +383,7 @@ Todo el código está en el repositorio del proyecto \tocheck{enlace al reposito
 \toprule
 Modelo & mAP@0,75 & mAP@0,50 & FPS (CPU, 1 hilo) \\
 \midrule
-HOG + SVM & $0{,}237 \pm 0{,}004$ & $0{,}473 \pm 0{,}002$ & 0,4 \\
+HOG + SVM & $0{,}236 \pm 0{,}004$ & $0{,}473 \pm 0{,}002$ & 0,4 \\
 YOLO11n & $0{,}896 \pm 0{,}007$ & $0{,}955 \pm 0{,}005$ & 14,1 \\
 YOLO11l & $0{,}884 \pm 0{,}030$ & $0{,}944 \pm 0{,}012$ & 2,1 \\
 \bottomrule
@@ -394,9 +409,15 @@ YOLO11l $-$ YOLO11n & $-0{,}012$ & $[-0{,}030;\,+0{,}002]$ \\
 YOLO11n supera al baseline ajustado en $+0{,}659$ de mAP@0,75 (IC95\,\% $[+0{,}577;\,+0{,}714]$) y va a 14 FPS en un solo hilo de CPU; el modelo grande no es más preciso y es siete veces más lento.
 \end{findingbox}
 
-El ajuste del baseline en valid mejoró su mAP@0,75 en test de $0{,}189 \pm 0{,}001$ (valores iniciales) a $0{,}237 \pm 0{,}004$, bastante menos que en valid (de 0,240 a 0,419), y lo hizo más lento (de 1,8 a 0,4 FPS) por la ventana mayor y las escalas más finas. Incluso con la configuración más rápida del ajuste, el baseline queda muy lejos de los YOLO; la diferencia no depende del ajuste elegido.
+El ajuste del baseline en valid mejoró su mAP@0,75 en test de $0{,}189 \pm 0{,}001$ (valores iniciales) a $0{,}236 \pm 0{,}004$, bastante menos que en valid (de 0,240 a 0,419), y lo hizo más lento (de 1,8 a 0,4 FPS) por la ventana mayor y las escalas más finas. Incluso con la configuración más rápida del ajuste, el baseline queda muy lejos de los YOLO; la diferencia no depende del ajuste elegido.
 
-\tocheck{figuras: curvas PR por clase, matriz de confusión y velocidad frente a precisión}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/velocidad_precision.pdf}
+\caption{Velocidad frente a precisión en test (AMD Ryzen~7~7730U, solo CPU, un hilo; barras: desviación entre semillas). YOLO11n es el único modelo preciso que se acerca al tiempo real en CPU.}
+\label{fig:velocidad}
+\end{figure}
+\tocheck{figuras: curvas PR por clase y matriz de confusión}
 
 \section{Análisis por condición}
 \begin{table}[H]
