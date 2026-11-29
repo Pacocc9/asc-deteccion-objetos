@@ -367,7 +367,14 @@ La figura~\ref{fig:reparto} muestra cómo se reparten las imágenes de cada sesi
 \caption{Un ejemplo etiquetado de cada sesión. Solo llevan caja las tres clases; las pinzas, el cuchillo, el vaso y los distractores de la sesión 5 no.}
 \label{fig:muestras}
 \end{figure}
-\tocheck{figura: original frente a aumentada}
+La figura~\ref{fig:aumentadas} muestra imágenes de train tal como las ve el modelo al entrenar, con las aumentaciones aplicadas: cambio de escala y traslación (los bordes grises son relleno), cambios de tono y saturación (la bandeja aparece rosa o violeta) y volteos. Comparadas con las originales de la figura~\ref{fig:muestras}, el modelo ve la misma escena con colores y tamaños distintos en cada época, lo que le ayuda con luces que no ha visto.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/aumentadas.jpg}
+\caption{Ocho imágenes de train con las aumentaciones de Ultralytics y sus cajas (0: destornillador, 1: taza, 2: tijeras). El lote sale de una época de prueba en la que el mosaico está apagado, porque Ultralytics lo desactiva en las 10 últimas épocas; en el entrenamiento real se usó en las 40 primeras.}
+\label{fig:aumentadas}
+\end{figure}
 
 \section{Comportamiento en el entrenamiento}
 Los dos YOLO convergen sin sobreajuste visible: la pérdida de caja en valid baja junto con la de train hasta la última época, y el mAP@0,5:0,95 en valid se estabiliza en torno a 0,85--0,88 (figura~\ref{fig:entrenamiento}). YOLO11l arranca peor (su pérdida en valid se dispara en las primeras épocas y su mAP tarda unas 10 épocas en despegar), pero termina en el mismo punto que YOLO11n. En YOLO11l, semilla 2, faltan las épocas 31 a 38 del registro por el corte en Colab.
