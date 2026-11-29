@@ -158,7 +158,7 @@
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
 
-\textbf{Contexto.} Se quiere avisar en tiempo real cuando una tijera, un destornillador o una taza queda fuera de una bandeja, en presencia de objetos parecidos que no deben disparar el aviso (pinzas, cuchillo, vaso). \textbf{Métodos.} Se grabó un conjunto de datos propio con un iPhone~13 (30 vídeos en 5 sesiones de luz y fondo distintos), se extrajeron 708 fotogramas y se repartieron por vídeo, nunca por fotograma, dejando una sesión con luz natural solo para test. Se compararon un baseline HOG+SVM y dos detectores YOLO11 (pequeño y grande) con tres semillas cada uno, con mAP@0,75, FPS en CPU e intervalo bootstrap pareado por clip. Sobre el mejor detector se construyó una regla de alerta con seguimiento entre fotogramas, evaluada contra eventos anotados a mano. \textbf{Resultados.} YOLO11n alcanzó un mAP@0,75 de $0{,}896 \pm 0{,}007$ frente a $0{,}236 \pm 0{,}004$ del baseline ajustado (diferencia $+0{,}659$, IC95\,\% $[+0{,}577;\,+0{,}714]$), a 14 FPS en un solo hilo de CPU frente a 0,4 FPS del baseline. YOLO11l no fue más preciso ($-0{,}012$, IC95\,\% $[-0{,}030;\,+0{,}002]$) y fue siete veces más lento. La alerta detectó 14 de 15 eventos de test con 0,33 falsos avisos por minuto y un retraso mediano de 0,22\,s. \textbf{Conclusiones.} Un detector pequeño basta para esta tarea; los errores restantes vienen de objetos parecidos (cuchillo y bolígrafo tomados por destornillador) y de objetos sujetos con la mano fuera de la bandeja.
+\textbf{Contexto.} Se quiere avisar en tiempo real cuando una tijera, un destornillador o una taza queda fuera de una bandeja, en presencia de objetos parecidos que no deben disparar el aviso (pinzas, cuchillo, vaso). \textbf{Métodos.} Se grabó un conjunto de datos propio con un iPhone~13 (30 vídeos en 5 sesiones de luz y fondo distintos), se extrajeron 708 fotogramas y se repartieron por vídeo, nunca por fotograma, dejando una sesión con luz natural solo para test. Se compararon un baseline HOG+SVM y dos detectores YOLO11 (pequeño y grande) con tres semillas cada uno, con mAP@0,75, FPS en CPU e intervalo bootstrap pareado por clip. Sobre el mejor detector se construyó una regla de alerta con seguimiento entre fotogramas, evaluada contra eventos anotados a mano. \textbf{Resultados.} YOLO11n alcanzó un mAP@0,75 de $0{,}896 \pm 0{,}007$ frente a $0{,}236 \pm 0{,}004$ del baseline ajustado (diferencia $+0{,}659$, IC95\,\% $[+0{,}577;\,+0{,}714]$), a 14 FPS en un solo hilo de CPU frente a 0,4 FPS del baseline. YOLO11l no fue más preciso ($+0{,}001$, IC95\,\% $[-0{,}021;\,+0{,}023]$) y fue siete veces más lento. La alerta detectó 14 de 15 eventos de test con 0,33 falsos avisos por minuto y un retraso mediano de 0,22\,s. \textbf{Conclusiones.} Un detector pequeño basta para esta tarea; los errores restantes vienen de objetos parecidos (cuchillo y bolígrafo tomados por destornillador) y de objetos sujetos con la mano fuera de la bandeja.
 
 \vspace{1em}
 \noindent\textbf{Palabras clave:} detección de objetos; YOLO; HOG; SVM; seguimiento; conjunto de datos propio.
@@ -301,7 +301,7 @@ Los YOLO reciben la imagen en color. El baseline usa descriptores HOG~\cite{dala
 Para cada clase y forma de caja se entrena un SVM lineal~\cite{cortes1995svm}. Los positivos son los recortes de las cajas de train, con sus volteos horizontal y vertical (la cámara mira desde arriba, así que son vistas plausibles). Los negativos son 25 ventanas al azar por imagen que no tocan ningún objeto etiquetado, lo que incluye los objetos parecidos. Después se hace una ronda de minería de falsos positivos: se pasa el detector por train y se añaden como negativos hasta 4\,000 detecciones erróneas. Al predecir se recorre la imagen a varias escalas, se juntan las detecciones de los tres detectores de cada clase y se aplica NMS. Los hiperparámetros se ajustaron solo en valid, con la semilla 0 y 23 combinaciones: primero C del SVM (0,001; 0,01; 0,1) por tamaño de ventana (48, 64 y 80 píxeles de lado equivalente), y sobre la mejor, el paso entre escalas (1,05 o 1,1), el paso de la ventana (4 u 8 píxeles) y el umbral de NMS (0,3; 0,4; 0,5). Como la mejor ventana quedó en el borde, se probaron también 96 y 112 píxeles, que empeoraron. Se eligió C~$= 0{,}01$, ventana de 80 píxeles, escalas cada 5\,\%, paso de 8 píxeles y NMS de 0,5, que subió el mAP@0,75 en valid de 0,240 (valores iniciales) a 0,419. La semilla solo cambia los negativos muestreados. Los YOLO, en cambio, se usaron con los valores por defecto, así que el esfuerzo de ajuste del baseline fue mayor.
 
 \subsection{YOLO11n y YOLO11l}
-Se usaron los modelos \emph{nano} (YOLO11n) y \emph{large} (YOLO11l) de Ultralytics~\cite{ultralytics2024yolo11}, preentrenados en COCO, con las mismas condiciones: 50 épocas, imagen de 640, lote de 16 y los valores por defecto del resto. \tocheck{parámetros y GFLOPs de cada modelo, y el optimizador y la tasa de aprendizaje que eligió Ultralytics, en el registro de Colab (línea \texttt{optimizer:})} Sin parada temprana; se guarda el punto con mejor ajuste en valid. La pérdida combina la de caja (CIoU), la de clase (entropía cruzada binaria) y la de distribución de bordes (DFL). El entrenamiento se hizo en Google Colab con una GPU T4.
+Se usaron los modelos \emph{nano} (YOLO11n) y \emph{large} (YOLO11l) de Ultralytics~\cite{ultralytics2024yolo11}, preentrenados en COCO, con las mismas condiciones: 50 épocas, imagen de 640, lote de 16 y los valores por defecto del resto. YOLO11l tiene 25,3 millones de parámetros y 86,8 GFLOPs \tocheck{parámetros y GFLOPs de YOLO11n, en el registro de Colab}. Ultralytics eligió automáticamente el optimizador AdamW con una tasa de aprendizaje inicial de unos 0,0014, tres épocas de calentamiento y descenso lineal hasta el 1\,\%, según las tasas registradas en cada entrenamiento. Sin parada temprana; se guarda el punto con mejor ajuste en valid. Un entrenamiento (YOLO11l, semilla 2) se cortó en Colab y se reanudó desde su último punto guardado hasta completar las 50 épocas; su registro de pérdidas no tiene las épocas 31 a 38. La pérdida combina la de caja (CIoU), la de clase (entropía cruzada binaria) y la de distribución de bordes (DFL). El entrenamiento se hizo en Google Colab con una GPU T4.
 
 \begin{table}[H]
 \centering
@@ -314,7 +314,7 @@ Ajuste & HOG + SVM & YOLO11n & YOLO11l \\
 \midrule
 Entrada & gris/color, lado mayor 640 & color, $640\times640$ & color, $640\times640$ \\
 Pérdida & bisagra (SVM lineal) & CIoU + BCE + DFL & CIoU + BCE + DFL \\
-Optimizador / LR & liblinear, C = 0,01 & automático \tocheck{} & automático \tocheck{} \\
+Optimizador / LR & liblinear, C = 0,01 & AdamW (automático), 0,0014 lineal & AdamW (automático), 0,0014 lineal \\
 Épocas / lote & -- & 50 / 16 & 50 / 16 \\
 Aumentaciones & volteos de positivos & por defecto, solo train & por defecto, solo train \\
 Parada temprana & -- & no; mejor punto en valid & no; mejor punto en valid \\
@@ -344,7 +344,7 @@ La alerta se mide con los eventos detectados (un aviso de la misma clase que emp
 
 \section{Software y reproducibilidad}
 \label{sec:software}
-Todo el código está en el repositorio del proyecto \tocheck{enlace al repositorio y decidir si se hace público para la entrega}, con un README. Los vídeos y las imágenes no están en el repositorio por privacidad y tamaño; sí están las etiquetas de la versión v1, las listas de sesiones, recortes y exclusiones, y todos los resultados. Python 3.13 en el portátil, con OpenCV 4.11.0, scikit-learn, NumPy y Ultralytics \tocheck{versiones exactas de Ultralytics y PyTorch en Colab y en el portátil}; ffmpeg para el vídeo. Semillas 0, 1 y 2 para los modelos; semilla 42 para la muestra de 30 imágenes y semilla 0 para el bootstrap.
+Todo el código está en el repositorio del proyecto \tocheck{enlace al repositorio y decidir si se hace público para la entrega}, con un README. Los vídeos y las imágenes no están en el repositorio por privacidad y tamaño; sí están las etiquetas de la versión v1, las listas de sesiones, recortes y exclusiones, y todos los resultados. En Colab: Python 3.13.16, Ultralytics 8.4.221 y PyTorch 2.14.1 con CUDA 13.0 sobre una Tesla T4. En el portátil: Python 3.13 con OpenCV 4.11.0, scikit-learn, NumPy y Ultralytics \tocheck{versiones exactas en el portátil}; ffmpeg para el vídeo. Semillas 0, 1 y 2 para los modelos; semilla 42 para la muestra de 30 imágenes y semilla 0 para el bootstrap.
 
 %============================================================
 \chapter{Resultados}
@@ -385,7 +385,7 @@ Modelo & mAP@0,75 & mAP@0,50 & FPS (CPU, 1 hilo) \\
 \midrule
 HOG + SVM & $0{,}236 \pm 0{,}004$ & $0{,}473 \pm 0{,}002$ & 0,4 \\
 YOLO11n & $0{,}896 \pm 0{,}007$ & $0{,}955 \pm 0{,}005$ & 14,1 \\
-YOLO11l & $0{,}884 \pm 0{,}030$ & $0{,}944 \pm 0{,}012$ & 2,1 \\
+YOLO11l & $0{,}897 \pm 0{,}017$ & $0{,}951 \pm 0{,}003$ & 2,0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -399,8 +399,8 @@ YOLO11l & $0{,}884 \pm 0{,}030$ & $0{,}944 \pm 0{,}012$ & 2,1 \\
 Comparación & Diferencia & IC 95\,\% \\
 \midrule
 YOLO11n $-$ HOG+SVM & $+0{,}659$ & $[+0{,}577;\,+0{,}714]$ \\
-YOLO11l $-$ HOG+SVM & $+0{,}647$ & $[+0{,}568;\,+0{,}702]$ \\
-YOLO11l $-$ YOLO11n & $-0{,}012$ & $[-0{,}030;\,+0{,}002]$ \\
+YOLO11l $-$ HOG+SVM & $+0{,}661$ & $[+0{,}589;\,+0{,}711]$ \\
+YOLO11l $-$ YOLO11n & $+0{,}001$ & $[-0{,}021;\,+0{,}023]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -430,7 +430,7 @@ Modelo & s1 (24) & s2 (24) & s3 tenue (24) & s4 manta (24) & s5 natural (144) \\
 \midrule
 HOG + SVM & 0,279 & 0,272 & 0,238 & 0,172 & 0,259 \\
 YOLO11n & 0,974 & 0,968 & 0,888 & 0,930 & 0,860 \\
-YOLO11l & 0,909 & 0,979 & 0,885 & 0,934 & 0,850 \\
+YOLO11l & 0,925 & 0,983 & 0,890 & 0,941 & 0,866 \\
 \bottomrule
 \end{tabular}
 \end{table}
