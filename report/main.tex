@@ -506,19 +506,51 @@ Los errores del detector se agrupan en tres causas, vistas en la auditoría y en
 \chapter{Discusión}
 \label{ch:discussion}
 %============================================================
-\tocheck{redactar cuando estén cerrados el baseline ajustado y las figuras}
-
 \section{Resumen de los hallazgos principales}
+\begin{enumerate}
+  \item Los dos YOLO superan con claridad al baseline HOG+SVM ajustado: $+0{,}659$ de mAP@0,75 para YOLO11n (IC95\,\% $[+0{,}577;\,+0{,}714]$).
+  \item El modelo grande no aporta precisión: YOLO11l $-$ YOLO11n $= +0{,}001$ (IC95\,\% $[-0{,}021;\,+0{,}023]$), y es siete veces más lento en CPU (2,0 frente a 14,1 FPS).
+  \item La luz natural no vista baja el recall de YOLO11n en unos 4 puntos, pero el intervalo incluye el 0 ($[-0{,}105;\,+0{,}023]$).
+  \item Casi todos los errores restantes son objetos parecidos tomados por destornillador (36 de 66 falsas detecciones) y objetos tapados o amontonados.
+  \item La alerta detecta 14 de 15 eventos de test con 0,33 falsos avisos por minuto y 0,22\,s de retraso mediano.
+\end{enumerate}
+Se cumple el criterio de éxito fijado en la sección~\ref{sec:objectives}: el detector supera claramente al baseline, va a más de 10 FPS en un hilo de CPU y la alerta detecta más de 4 de cada 5 eventos con menos de un falso aviso por minuto.
+
 \section{Interpretación}
+\paragraph{Por qué gana YOLO.} El baseline encuentra los objetos (su mAP@0,50 es casi el doble que su mAP@0,75), pero no ajusta bien sus cajas, y el umbral de 0,75 lo castiga. Una ventana HOG tiene tamaño y proporción fijos y se desplaza en pasos de 8 píxeles, mientras que la taza cambia de forma según hacia dónde apunte el asa y el destornillador aparece en cualquier ángulo; las tijeras, con bordes largos y marcados, son la única clase donde el baseline funciona (AP@0,75 de 0,56). Los YOLO, en cambio, regresan la caja directamente a partir de rasgos aprendidos~\cite{redmon2016yolo,terven2023yolo} y parten de un preentrenamiento en COCO~\cite{lin2014coco}, que ya incluye tazas y tijeras. Por eso bastaron 382 imágenes para superar 0,95 de mAP@0,50. El ajuste del baseline confirma que el problema es del método: con 23 combinaciones probadas en valid subió de 0,24 a 0,42, pero en test solo llegó a 0,24, y siempre muy lejos de los YOLO.
+
+\paragraph{Por qué el modelo grande no ayuda.} Con tres clases, una sola escena y un preentrenamiento que ya conoce objetos parecidos, la capacidad del modelo no es lo que limita: los errores que quedan (objetos parecidos, oclusiones) dependen de los datos, no del tamaño de la red. Las curvas de entrenamiento lo apoyan: los dos modelos acaban en el mismo mAP en valid. Que el grande pareciese peor e inestable al principio se debía a un entrenamiento cortado a mitad; una vez completado, la diferencia desapareció. Lo que sí cambia es el coste, siete veces mayor, así que YOLO11n es la elección razonable para avisar en tiempo real.
+
+\paragraph{Los objetos parecidos.} El cuchillo y el bolígrafo son alargados, finos y con un extremo más ancho, como el destornillador; por eso 36 de las 66 detecciones falsas de YOLO11n son destornilladores, y uno de los tres falsos avisos de test viene de un cuchillo fuera de la bandeja. Solo hay 8 tazas falsas, así que el vaso, transparente, parece confundir mucho menos, y las pinzas solo aparecieron una vez como error en la auditoría. Esto es lo que se pretendía medir al incluir objetos parecidos: el detector los separa en la mayoría de los casos, pero no siempre.
+
+\paragraph{La alerta.} Exigir unos pocos fotogramas seguidos basta para que un objeto que pasa por fuera en la mano no dispare el aviso, y el seguimiento evita contar dos veces el mismo objeto. Lo que la regla no puede saber es si el objeto está suelto o sujeto: dos de los tres falsos avisos son objetos llevados con la mano fuera de la bandeja durante más de 0,33\,s. Esperar más reduce los falsos avisos (con $N = 1$\,s queda uno solo) a cambio de avisar casi un segundo más tarde; con los datos de valid no se podía elegir mejor, porque todas las opciones empataban.
+
 \section{Comparación con trabajos publicados}
+Los resultados publicados no son comparables con los de este trabajo. Los de YOLO se miden en COCO o PASCAL VOC, con 80 o 20 clases genéricas, otro reparto y, normalmente, mAP@0,5:0,95 o mAP@0,5 en GPU~\cite{redmon2016yolo,terven2023yolo,everingham2010voc}; los de HOG+SVM, en peatones~\cite{dalal2005hog}. Aquí hay tres clases, una sola escena con objetos parecidos y la velocidad se mide en un hilo de CPU. Lo que sí coincide con la literatura es el orden de magnitud de la diferencia entre descriptores hechos a mano y redes aprendidas, y que un detector de una pasada puede trabajar en tiempo real~\cite{redmon2016yolo}. No se afirma superar ningún resultado publicado.
+
 \section{Limitaciones}
+\paragraph{Datos.} El conjunto es pequeño (708 imágenes) y procede de una sola habitación, una bandeja y un ejemplar de cada objeto. Test tiene 10 clips; en las sesiones 1 a 4 es un solo clip de 24 imágenes, así que el desglose por sesión es orientativo y los intervalos son anchos.
+
+\paragraph{Etiquetas.} El 87\,\% de las imágenes se pre-etiquetó automáticamente y la revisión no corrigió ninguna; la auditoría con el modelo encontró después 3 errores claros y 28 objetos muy tapados que la regla dejaría sin caja, y el modelo no ve bien los errores de train porque aprendió de ellos. La comprobación de 30 imágenes mide la coherencia de una sola persona consigo misma, no la exactitud.
+
+\paragraph{Validación.} Valid tiene 86 imágenes y 10 eventos de alerta, demasiado pocos para distinguir entre valores de $N$. El baseline mejoró mucho más en valid que en test, señal de que el ajuste se adaptó en parte a valid. Una anotación de alerta se corrigió después de ver el resultado; era una errata de objeto clara y se informa del resultado anterior, pero sigue siendo un cambio posterior. Un entrenamiento se cortó y se reanudó.
+
+\paragraph{Modelos y velocidad.} Los YOLO usan los valores por defecto de Ultralytics, sin ajustar. La velocidad se midió en un portátil con un hilo de CPU; YOLO11n queda algo por debajo de los 15 FPS que el enunciado considera tiempo real \tocheck{añadir la medida en GPU T4}.
+
+\paragraph{Alerta.} La bandeja se delimita con un rectángulo por clip y supone cámara y bandeja quietas. La regla usa el centro de la caja, así que los objetos a caballo del borde son dudosos (4 eventos de test se marcaron como tales y no puntúan). No distingue objetos sueltos de objetos sujetos.
+
 \section{Trabajo futuro}
+Añadir imágenes con cuchillos, bolígrafos y otros objetos alargados como negativos difíciles reduciría los destornilladores falsos. Detectar la mano permitiría ignorar los objetos sujetos y quitar la causa principal de falsos avisos. Segmentar la bandeja en cada fotograma, en lugar de usar un rectángulo fijo, permitiría moverla. Grabar en otras habitaciones y con otros ejemplares de cada objeto mediría la generalización real. Por último, exportar YOLO11n a un formato optimizado para CPU o usar varios hilos lo llevaría con margen al tiempo real.
 
 %============================================================
 \chapter{Conclusiones}
 \label{ch:conclusions}
 %============================================================
-\tocheck{responder a O1, O2 y O3 en una o dos frases cada uno}
+\textbf{O1.} Se creó un conjunto de datos propio de 708 imágenes de 30 vídeos y 5 sesiones, repartido por vídeo y con una luz reservada para test, etiquetado con reglas escritas. Su calidad se midió con una repetición de 30 imágenes (94,8\,\% de cajas coincidentes con IoU~$\geq 0{,}75$) y una auditoría con el modelo, que encontró 3 errores claros, ninguno en test.
+
+\textbf{O2.} YOLO11n alcanza un mAP@0,75 de $0{,}896 \pm 0{,}007$ en test, frente a $0{,}236 \pm 0{,}004$ del baseline HOG+SVM ajustado, a 14 FPS en un hilo de CPU. YOLO11l no es más preciso y es siete veces más lento, así que el modelo pequeño es suficiente para esta tarea.
+
+\textbf{O3.} La regla de alerta con seguimiento, ajustada en valid, detecta 14 de 15 eventos de test con 0,33 falsos avisos por minuto y avisa en una mediana de 0,22\,s. Sus fallos vienen de objetos sujetos con la mano y de objetos parecidos al destornillador, que son el siguiente problema a resolver.
 
 %============================================================
 \appendix
