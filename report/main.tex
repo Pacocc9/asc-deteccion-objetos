@@ -370,7 +370,14 @@ La figura~\ref{fig:reparto} muestra cómo se reparten las imágenes de cada sesi
 \tocheck{figura: original frente a aumentada}
 
 \section{Comportamiento en el entrenamiento}
-\tocheck{figura: curvas de pérdida y mAP de train y valid de YOLO11n y YOLO11l, con la dispersión de las tres semillas}
+Los dos YOLO convergen sin sobreajuste visible: la pérdida de caja en valid baja junto con la de train hasta la última época, y el mAP@0,5:0,95 en valid se estabiliza en torno a 0,85--0,88 (figura~\ref{fig:entrenamiento}). YOLO11l arranca peor (su pérdida en valid se dispara en las primeras épocas y su mAP tarda unas 10 épocas en despegar), pero termina en el mismo punto que YOLO11n. En YOLO11l, semilla 2, faltan las épocas 31 a 38 del registro por el corte en Colab.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/curvas_entrenamiento.pdf}
+\caption{Curvas de entrenamiento (línea: media de las tres semillas; banda: mínimo y máximo). Ninguno de los dos modelos sobreajusta: la pérdida en valid acompaña a la de train y el mAP en valid no cae al final.}
+\label{fig:entrenamiento}
+\end{figure}
 
 \section{Comparación principal con el baseline}
 \label{sec:main-comparison}
@@ -379,13 +386,13 @@ La figura~\ref{fig:reparto} muestra cómo se reparten las imágenes de cada sesi
 \centering
 \caption{Resultados en test (media $\pm$ desviación de tres semillas). YOLO11n es el más preciso y el único rápido en CPU. El baseline es el ajustado en valid.}
 \label{tab:main}
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
 \toprule
-Modelo & mAP@0,75 & mAP@0,50 & FPS (CPU, 1 hilo) \\
+Modelo & mAP@0,75 & mAP@0,50 & mAP@0,5:0,95 & FPS (CPU, 1 hilo) \\
 \midrule
-HOG + SVM & $0{,}236 \pm 0{,}004$ & $0{,}473 \pm 0{,}002$ & 0,4 \\
-YOLO11n & $0{,}896 \pm 0{,}007$ & $0{,}955 \pm 0{,}005$ & 14,1 \\
-YOLO11l & $0{,}897 \pm 0{,}017$ & $0{,}951 \pm 0{,}003$ & 2,0 \\
+HOG + SVM & $0{,}236 \pm 0{,}004$ & $0{,}473 \pm 0{,}002$ & $0{,}255 \pm 0{,}002$ & 0,4 \\
+YOLO11n & $0{,}896 \pm 0{,}007$ & $0{,}955 \pm 0{,}005$ & $0{,}835 \pm 0{,}002$ & 14,1 \\
+YOLO11l & $0{,}897 \pm 0{,}017$ & $0{,}951 \pm 0{,}003$ & $0{,}831 \pm 0{,}010$ & 2,0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -417,7 +424,35 @@ El ajuste del baseline en valid mejoró su mAP@0,75 en test de $0{,}189 \pm 0{,}
 \caption{Velocidad frente a precisión en test (AMD Ryzen~7~7730U, solo CPU, un hilo; barras: desviación entre semillas). YOLO11n es el único modelo preciso que se acerca al tiempo real en CPU.}
 \label{fig:velocidad}
 \end{figure}
-\tocheck{figuras: curvas PR por clase y matriz de confusión}
+\begin{table}[H]
+\centering
+\caption{Precisión (P) y recall (R) por clase en test, en el punto de máximo F1 de cada curva con IoU~$\geq 0{,}5$ (media de semillas). Los YOLO superan 0,87 en todo; el baseline solo es preciso con las tijeras.}
+\label{tab:clases}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Destornillador} & \multicolumn{2}{c}{Taza} & \multicolumn{2}{c}{Tijeras} \\
+Modelo & P & R & P & R & P & R \\
+\midrule
+HOG + SVM & 0,418 & 0,352 & 0,631 & 0,494 & 0,915 & 0,542 \\
+YOLO11n & 0,948 & 0,877 & 0,981 & 0,975 & 0,960 & 0,907 \\
+YOLO11l & 0,940 & 0,896 & 0,977 & 0,951 & 0,971 & 0,889 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/curvas_pr.pdf}
+\caption{Curvas precisión-recall por clase con IoU~$\geq 0{,}75$ (semilla 0). Los dos YOLO mantienen una precisión cercana a 1 hasta un recall de 0,8--0,9; el baseline cae enseguida, sobre todo en la taza.}
+\label{fig:pr}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/matriz_confusion.pdf}
+\caption{Matriz de confusión de YOLO11n en test (semilla 0, confianza~$\geq 0{,}25$, IoU~$\geq 0{,}5$). Casi no confunde unas clases con otras; sus errores son objetos sin detectar (columna \emph{fondo}) y detecciones donde no hay ninguna de las tres clases (fila \emph{fondo}), sobre todo destornilladores falsos.}
+\label{fig:confusion}
+\end{figure}
 
 \section{Análisis por condición}
 \begin{table}[H]
@@ -434,7 +469,7 @@ YOLO11l & 0,925 & 0,983 & 0,890 & 0,941 & 0,866 \\
 \bottomrule
 \end{tabular}
 \end{table}
-\tocheck{recall por condición de luz con intervalo de la diferencia, como pide la plantilla}
+El recall en un punto de trabajo fijo (confianza~$\geq 0{,}25$ para los YOLO y puntuación del SVM~$\geq 0$ para el baseline; IoU~$\geq 0{,}5$) lleva a la misma lectura: YOLO11n encuentra el 98--99\,\% de los objetos en s1 y s2, el 91\,\% con luz tenue (s3) y el 92\,\% con luz natural (s5). La diferencia de recall entre la sesión 5, nunca vista, y las sesiones 1 a 4 es de $-0{,}039$ para YOLO11n (IC95\,\% $[-0{,}105;\,+0{,}023]$, bootstrap de clips dentro de cada grupo) y de $-0{,}040$ para YOLO11l ($[-0{,}100;\,+0{,}022]$): hay una caída pequeña, pero con 10 clips no se puede afirmar que la luz nueva empeore el detector.
 
 \section{Evaluación de la alerta}
 En valid, todas las combinaciones con $N$ entre 0,33 y 1\,s detectaron los 10 eventos sin falsos avisos, así que valid no permitió distinguirlas; la regla fijada de antemano eligió $N = 5$ fotogramas (0,33\,s) y confianza~$\geq 0{,}6$. En test, la alerta detectó 14 de 15 eventos (recall 0,93), dio 3 falsos avisos en 9,0 minutos (0,33 por minuto) y avisó con un retraso mediano de 0,22\,s (medio 1,05\,s). Antes de corregir la errata de anotación, el resultado era de 13 de 15 eventos y 4 falsos avisos. La tabla~\ref{tab:sensibilidad} muestra, solo como información, cómo cambia con otros $N$: con $N = 1$\,s queda 1 falso aviso con los mismos aciertos, a cambio de casi 1\,s más de retraso.
@@ -458,7 +493,14 @@ $N$ (fotogramas) & $N$ (s) & Eventos detectados & Falsos avisos & Retraso median
 \end{table}
 
 \section{Análisis de errores}
-Los errores del detector se agrupan en tres causas, vistas en la auditoría y en los vídeos de la alerta. (1) \emph{Objetos parecidos}: el cuchillo (10 casos) y el bolígrafo (4 casos) se detectan como destornillador, y las pinzas una vez; uno de los falsos avisos de test viene del cuchillo fuera de la bandeja. (2) \emph{Oclusión}: los objetos muy tapados por la mano o amontonados no se detectan, y el pre-etiquetado sí los había marcado. (3) \emph{Objetos en la mano}: el sistema no sabe si un objeto está suelto o sujeto, y dos falsos avisos de test son objetos llevados con la mano fuera de la bandeja. El evento perdido de test es un destornillador a caballo del borde de la bandeja. \tocheck{galería de fallos con ejemplos de cada causa}
+Los errores del detector se agrupan en tres causas, vistas en la auditoría y en los vídeos de la alerta. (1) \emph{Objetos parecidos}: el cuchillo (10 casos) y el bolígrafo (4 casos) se detectan como destornillador, y las pinzas una vez; uno de los falsos avisos de test viene del cuchillo fuera de la bandeja. (2) \emph{Oclusión}: los objetos muy tapados por la mano o amontonados no se detectan, y el pre-etiquetado sí los había marcado. (3) \emph{Objetos en la mano}: el sistema no sabe si un objeto está suelto o sujeto, y dos falsos avisos de test son objetos llevados con la mano fuera de la bandeja. El evento perdido de test es un destornillador a caballo del borde de la bandeja. La matriz de confusión (figura~\ref{fig:confusion}) lo confirma: de las 66 detecciones de YOLO11n sin objeto real, 36 son destornilladores. La figura~\ref{fig:galeria} muestra un ejemplo de cada causa.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/galeria_fallos.jpg}
+\caption{Galería de fallos de YOLO11n en test (verde: etiqueta; rojo: predicción con su confianza). Los errores vienen de objetos parecidos, de objetos amontonados y de la oclusión por el brazo, no de la luz.}
+\label{fig:galeria}
+\end{figure}
 
 %============================================================
 \chapter{Discusión}
