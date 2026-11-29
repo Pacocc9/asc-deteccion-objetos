@@ -1,0 +1,11 @@
+{
+  "imagenes": 240,
+  "ms_por_imagen": 2282.9457393333037,
+  "fps": 0.438030559715376,
+  "hilos": 1,
+  "lado_max": 640,
+  "escala": 1.05,
+  "paso_ventana": 8,
+  "nms": 0.5,
+  "nota": "Solo CPU. Incluye leer la imagen ya cargada, HOG, SVM y NMS."
+}
