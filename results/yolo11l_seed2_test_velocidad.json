@@ -1,8 +1,8 @@
 {
   "modelo": "yolo11l_seed2",
   "imagenes": 240,
-  "ms_por_imagen": 486.9520862475232,
-  "fps": 2.0535901339001326,
+  "ms_por_imagen": 505.7017316648853,
+  "fps": 1.9774502189418497,
   "hilos": 1,
   "lado_max": 640,
   "dispositivo": "cpu",
