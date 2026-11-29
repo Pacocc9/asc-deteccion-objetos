@@ -218,7 +218,7 @@ El objetivo general fue construir y evaluar un sistema que avise en tiempo real 
   \item[\textbf{O3.}] Construir una regla de alerta con seguimiento entre fotogramas, ajustarla en validación y medirla en test contra eventos anotados a mano.
 \end{enumerate}
 
-\textbf{Criterio de éxito.} Se fijó de antemano: un detector con mAP@0,75 claramente superior al baseline (intervalo que no incluya el 0), al menos 10 FPS en CPU, y una alerta que detecte al menos 4 de cada 5 eventos de test con menos de un falso aviso por minuto. \tocheck{confirmar que este criterio te parece razonable; si no, cambiarlo antes de redactar la discusión}
+\textbf{Criterio de éxito.} Se fijó de antemano: un detector con mAP@0,75 claramente superior al baseline (intervalo que no incluya el 0), al menos 10 FPS en CPU, y una alerta que detecte al menos 4 de cada 5 eventos de test con menos de un falso aviso por minuto.
 
 \section{Estructura del documento}
 El capítulo~\ref{ch:methods} describe los datos, el preprocesado, los modelos y la validación. El capítulo~\ref{ch:results} presenta los resultados. El capítulo~\ref{ch:discussion} los interpreta y enumera las limitaciones. El capítulo~\ref{ch:conclusions} concluye. Los anexos recogen la tabla de literatura, análisis complementarios y el uso de herramientas de IA.
@@ -230,7 +230,7 @@ El capítulo~\ref{ch:methods} describe los datos, el preprocesado, los modelos y
 
 \section{Datos}
 \label{sec:data}
-\paragraph{Escena y cámara.} La cámara fue un iPhone~13 en vertical u horizontal según la sesión, fijo sobre una mesa encima de una bandeja roja colocada en el suelo, grabando a 1080p y 30 fotogramas por segundo \tocheck{confirmar si bloqueaste enfoque y exposición}. En la escena hay tres clases que se etiquetan (tijeras, destornillador y taza) y tres objetos parecidos que no se etiquetan (pinzas, cuchillo y vaso); la última sesión añade como distractores una llave, un bolígrafo y una ficha de póker. En cada clip se mueven los objetos dentro y fuera de la bandeja con la mano.
+\paragraph{Escena y cámara.} La cámara fue un iPhone~13 en vertical u horizontal según la sesión, fijo sobre una mesa encima de una bandeja roja colocada en el suelo, grabando a 1080p y 30 fotogramas por segundo, con el enfoque y la exposición bloqueados. En la escena hay tres clases que se etiquetan (tijeras, destornillador y taza) y tres objetos parecidos que no se etiquetan (pinzas, cuchillo y vaso); la última sesión añade como distractores una llave, un bolígrafo y una ficha de póker. En cada clip se mueven los objetos dentro y fuera de la bandeja con la mano.
 
 \paragraph{Sesiones.} Se grabaron 5 sesiones de 6 clips (30 vídeos), cambiando la luz y el fondo (tabla~\ref{tab:sesiones}). La sesión 5, con luz natural de ventana, solo se usa en test, como condición que el modelo nunca ve al entrenar.
 
@@ -301,7 +301,7 @@ Los YOLO reciben la imagen en color. El baseline usa descriptores HOG~\cite{dala
 Para cada clase y forma de caja se entrena un SVM lineal~\cite{cortes1995svm}. Los positivos son los recortes de las cajas de train, con sus volteos horizontal y vertical (la cámara mira desde arriba, así que son vistas plausibles). Los negativos son 25 ventanas al azar por imagen que no tocan ningún objeto etiquetado, lo que incluye los objetos parecidos. Después se hace una ronda de minería de falsos positivos: se pasa el detector por train y se añaden como negativos hasta 4\,000 detecciones erróneas. Al predecir se recorre la imagen a varias escalas, se juntan las detecciones de los tres detectores de cada clase y se aplica NMS. Los hiperparámetros se ajustaron solo en valid, con la semilla 0 y 23 combinaciones: primero C del SVM (0,001; 0,01; 0,1) por tamaño de ventana (48, 64 y 80 píxeles de lado equivalente), y sobre la mejor, el paso entre escalas (1,05 o 1,1), el paso de la ventana (4 u 8 píxeles) y el umbral de NMS (0,3; 0,4; 0,5). Como la mejor ventana quedó en el borde, se probaron también 96 y 112 píxeles, que empeoraron. Se eligió C~$= 0{,}01$, ventana de 80 píxeles, escalas cada 5\,\%, paso de 8 píxeles y NMS de 0,5, que subió el mAP@0,75 en valid de 0,240 (valores iniciales) a 0,419. La semilla solo cambia los negativos muestreados. Los YOLO, en cambio, se usaron con los valores por defecto, así que el esfuerzo de ajuste del baseline fue mayor.
 
 \subsection{YOLO11n y YOLO11l}
-Se usaron los modelos \emph{nano} (YOLO11n) y \emph{large} (YOLO11l) de Ultralytics~\cite{ultralytics2024yolo11}, preentrenados en COCO, con las mismas condiciones: 50 épocas, imagen de 640, lote de 16 y los valores por defecto del resto. YOLO11l tiene 25,3 millones de parámetros y 86,8 GFLOPs \tocheck{parámetros y GFLOPs de YOLO11n, en el registro de Colab}. Ultralytics eligió automáticamente el optimizador AdamW con una tasa de aprendizaje inicial de unos 0,0014, tres épocas de calentamiento y descenso lineal hasta el 1\,\%, según las tasas registradas en cada entrenamiento. Sin parada temprana; se guarda el punto con mejor ajuste en valid. Un entrenamiento (YOLO11l, semilla 2) se cortó en Colab y se reanudó desde su último punto guardado hasta completar las 50 épocas; su registro de pérdidas no tiene las épocas 31 a 38. La pérdida combina la de caja (CIoU), la de clase (entropía cruzada binaria) y la de distribución de bordes (DFL). El entrenamiento se hizo en Google Colab con una GPU T4.
+Se usaron los modelos \emph{nano} (YOLO11n) y \emph{large} (YOLO11l) de Ultralytics~\cite{ultralytics2024yolo11}, preentrenados en COCO, con las mismas condiciones: 50 épocas, imagen de 640, lote de 16 y los valores por defecto del resto. YOLO11n tiene 2,6 millones de parámetros y 6,4 GFLOPs; YOLO11l, 25,3 millones y 86,8 GFLOPs (diez veces más parámetros y unas trece veces más operaciones). Ultralytics eligió automáticamente el optimizador AdamW con una tasa de aprendizaje inicial de unos 0,0014, tres épocas de calentamiento y descenso lineal hasta el 1\,\%, según las tasas registradas en cada entrenamiento. Sin parada temprana; se guarda el punto con mejor ajuste en valid. Un entrenamiento (YOLO11l, semilla 2) se cortó en Colab y se reanudó desde su último punto guardado hasta completar las 50 épocas; su registro de pérdidas no tiene las épocas 31 a 38. La pérdida combina la de caja (CIoU), la de clase (entropía cruzada binaria) y la de distribución de bordes (DFL). El entrenamiento se hizo en Google Colab con una GPU T4.
 
 \begin{table}[H]
 \centering
@@ -336,7 +336,7 @@ El reparto es por vídeo (sección~\ref{sec:preprocessing}). Todas las decisione
 \label{sec:stats}
 La métrica principal es el mAP@0,75: el AP de cada clase con IoU~$\geq 0{,}75$, con interpolación de 101 puntos~\cite{everingham2010voc}, promediado sobre las tres clases. También se dan el mAP@0,50 y el AP por clase. Las tres familias de modelos se evalúan con el mismo código (\texttt{scripts/detection\_metrics.py}). Ultralytics da valores ligeramente distintos porque empareja y promedia de otra forma; se usan solo como comprobación.
 
-La velocidad se mide en un portátil con un AMD Ryzen~7~7730U, solo CPU y un hilo, sobre las imágenes de test ya cargadas y reducidas a 640 píxeles, e incluye el preprocesado, la inferencia y el NMS. \tocheck{añadir la medida en la GPU T4 de Colab}
+La velocidad se mide en un portátil con un AMD Ryzen~7~7730U, solo CPU y un hilo, sobre las imágenes de test ya cargadas y reducidas a 640 píxeles, e incluye el preprocesado, la inferencia y el NMS. Como referencia en GPU se toman los tiempos por imagen que da Ultralytics al evaluar test en la Tesla T4 de Colab, procesando por lotes: unos 7--9\,ms para YOLO11n (110--150 FPS) y unos 25\,ms para YOLO11l (unos 40 FPS). No son comparables con la medida en CPU, que procesa una imagen cada vez.
 
 Cada modelo se resume con la media y la desviación típica de sus tres semillas. Para comparar dos modelos se usa un bootstrap pareado~\cite{efron1986bootstrap}: se remuestrean con reemplazo los 10 clips de test (5\,000 veces), en cada remuestreo se calcula el mAP@0,75 medio de las semillas de cada modelo sobre las mismas imágenes, y el intervalo del 95\,\% de la diferencia se toma de los percentiles 2,5 y 97,5. Se remuestrean clips, no imágenes, porque los fotogramas de un mismo vídeo están correlacionados.
 
@@ -344,7 +344,7 @@ La alerta se mide con los eventos detectados (un aviso de la misma clase que emp
 
 \section{Software y reproducibilidad}
 \label{sec:software}
-Todo el código está en el repositorio del proyecto \tocheck{enlace al repositorio y decidir si se hace público para la entrega}, con un README. Los vídeos y las imágenes no están en el repositorio por privacidad y tamaño; sí están las etiquetas de la versión v1, las listas de sesiones, recortes y exclusiones, y todos los resultados. En Colab: Python 3.13.16, Ultralytics 8.4.221 y PyTorch 2.14.1 con CUDA 13.0 sobre una Tesla T4. En el portátil: Python 3.13 con OpenCV 4.11.0, scikit-learn, NumPy y Ultralytics \tocheck{versiones exactas en el portátil}; ffmpeg para el vídeo. Semillas 0, 1 y 2 para los modelos; semilla 42 para la muestra de 30 imágenes y semilla 0 para el bootstrap.
+Todo el código está en el repositorio público \url{https://github.com/Pacocc9/asc-deteccion-objetos}, con un README. Los vídeos y las imágenes no están en el repositorio por privacidad y tamaño; sí están las etiquetas de la versión v1, las listas de sesiones, recortes y exclusiones, y todos los resultados. En Colab: Python 3.13.16, Ultralytics 8.4.221 y PyTorch 2.14.1 con CUDA 13.0 sobre una Tesla T4. En el portátil: Python 3.13 con OpenCV 4.11.0, scikit-learn, NumPy y Ultralytics 8.4.219 y PyTorch 2.15.0 (solo CPU); ffmpeg para el vídeo. Semillas 0, 1 y 2 para los modelos; semilla 42 para la muestra de 30 imágenes y semilla 0 para el bootstrap.
 
 %============================================================
 \chapter{Resultados}
@@ -535,7 +535,7 @@ Los resultados publicados no son comparables con los de este trabajo. Los de YOL
 
 \paragraph{Validación.} Valid tiene 86 imágenes y 10 eventos de alerta, demasiado pocos para distinguir entre valores de $N$. El baseline mejoró mucho más en valid que en test, señal de que el ajuste se adaptó en parte a valid. Una anotación de alerta se corrigió después de ver el resultado; era una errata de objeto clara y se informa del resultado anterior, pero sigue siendo un cambio posterior. Un entrenamiento se cortó y se reanudó.
 
-\paragraph{Modelos y velocidad.} Los YOLO usan los valores por defecto de Ultralytics, sin ajustar. La velocidad se midió en un portátil con un hilo de CPU; YOLO11n queda algo por debajo de los 15 FPS que el enunciado considera tiempo real \tocheck{añadir la medida en GPU T4}.
+\paragraph{Modelos y velocidad.} Los YOLO usan los valores por defecto de Ultralytics, sin ajustar. La velocidad se midió en un portátil con un hilo de CPU; YOLO11n queda algo por debajo de los 15 FPS que el enunciado considera tiempo real, aunque en la GPU T4 supera con creces los 30 FPS; la medida en GPU sale de la evaluación por lotes de Ultralytics, no de un flujo de vídeo imagen a imagen.
 
 \paragraph{Alerta.} La bandeja se delimita con un rectángulo por clip y supone cámara y bandeja quietas. La regla usa el centro de la caja, así que los objetos a caballo del borde son dudosos (4 eventos de test se marcaron como tales y no puntúan). No distingue objetos sueltos de objetos sujetos.
 
@@ -583,7 +583,47 @@ Northcutt et al., 2021~\cite{northcutt2021confident} & ImageNet, otros & Aprendi
 \tocheck{revisar cada fila después de leer cada artículo}
 
 \chapter{Análisis complementarios}
-\tocheck{sensibilidad completa de la alerta, ajuste del baseline y auditoría de etiquetas}
+\section{Ajuste del baseline en valid}
+La tabla~\ref{tab:ajuste} recoge la primera fase del ajuste. La ventana de 80 píxeles con C~$= 0{,}01$ fue la mejor; ventanas de 96 y 112 píxeles bajaron a 0,382 y 0,331. En la segunda fase, sobre esa combinación, pasar las escalas del 10\,\% al 5\,\% subió el mAP@0,75 en valid de 0,381 a 0,419; reducir el paso de la ventana a 4 píxeles no mejoró (0,418) y triplicó el tiempo, y el umbral de NMS apenas influyó (0,413--0,419).
+
+\begin{table}[H]
+\centering
+\caption{Primera fase del ajuste del baseline: mAP@0,75 en valid (semilla 0) según C del SVM y lado de la ventana, con escalas del 10\,\%, paso de 8 píxeles y NMS de 0,4. Una ventana mayor ayuda hasta 80 píxeles.}
+\label{tab:ajuste}
+\begin{tabular}{lccc}
+\toprule
+C & 48 px & 64 px & 80 px \\
+\midrule
+0,001 & 0,149 & 0,201 & 0,287 \\
+0,01 & 0,215 & 0,240 & 0,381 \\
+0,1 & 0,231 & 0,249 & 0,245 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Auditoría de etiquetas}
+\begin{table}[H]
+\centering
+\caption{Revisión de las 55 imágenes que YOLO11n marcó como sospechosas. Solo 3 eran errores claros, ninguno en test.}
+\label{tab:auditoria}
+\begin{tabular}{lr}
+\toprule
+Categoría & Imágenes \\
+\midrule
+Error claro (caja que falta o clase equivocada) & 3 \\
+Caja que incluye la mano & 2 \\
+Objeto muy tapado, amontonado o cortado por el borde & 28 \\
+Error del modelo (la etiqueta es correcta) & 19 \\
+Revisión de privacidad (sin problema) & 3 \\
+\midrule
+Total & 55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+De las 55, 45 eran de test, 6 de valid y 4 de train; el reparto refleja que el modelo aprendió de las etiquetas de train y apenas marca sus errores. Entre los errores del modelo, 10 son el cuchillo y 4 el bolígrafo tomados por destornillador.
+
+\section{Alerta antes de corregir la anotación}
+Con la anotación original, en la que unas tijeras figuraban como taza, la alerta detectaba 13 de 15 eventos de test con 4 falsos avisos (0,45 por minuto). La corrección convierte un falso aviso y un evento perdido en un acierto; los parámetros de la regla no cambian porque se eligieron con valid.
 
 \chapter{Uso de herramientas de IA}
 \label{app:ai}
