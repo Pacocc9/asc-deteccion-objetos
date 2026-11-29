@@ -158,7 +158,7 @@
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
 
-\textbf{Contexto.} Se quiere avisar en tiempo real cuando una tijera, un destornillador o una taza queda fuera de una bandeja, en presencia de objetos parecidos que no deben disparar el aviso (pinzas, cuchillo, vaso). \textbf{Métodos.} Se grabó un conjunto de datos propio con un iPhone~13 (30 vídeos en 5 sesiones de luz y fondo distintos), se extrajeron 708 fotogramas y se repartieron por vídeo, nunca por fotograma, dejando una sesión con luz natural solo para test. Se compararon un baseline HOG+SVM y dos detectores YOLO11 (pequeño y grande) con tres semillas cada uno, con mAP@0,75, FPS en CPU e intervalo bootstrap pareado por clip. Sobre el mejor detector se construyó una regla de alerta con seguimiento entre fotogramas, evaluada contra eventos anotados a mano. \textbf{Resultados.} \tocheck{cifras finales del baseline tras el ajuste} YOLO11n alcanzó un mAP@0,75 de $0{,}896 \pm 0{,}007$ frente a $0{,}189 \pm 0{,}001$ del baseline (diferencia $+0{,}706$, IC95\,\% $[+0{,}604;\,+0{,}782]$), a 14 FPS en un solo hilo de CPU. YOLO11l no fue más preciso ($-0{,}012$, IC95\,\% $[-0{,}030;\,+0{,}002]$) y fue siete veces más lento. La alerta detectó 14 de 15 eventos de test con 0,33 falsos avisos por minuto y un retraso mediano de 0,22\,s. \textbf{Conclusiones.} Un detector pequeño basta para esta tarea; los errores restantes vienen de objetos parecidos (cuchillo y bolígrafo tomados por destornillador) y de objetos sujetos con la mano fuera de la bandeja.
+\textbf{Contexto.} Se quiere avisar en tiempo real cuando una tijera, un destornillador o una taza queda fuera de una bandeja, en presencia de objetos parecidos que no deben disparar el aviso (pinzas, cuchillo, vaso). \textbf{Métodos.} Se grabó un conjunto de datos propio con un iPhone~13 (30 vídeos en 5 sesiones de luz y fondo distintos), se extrajeron 708 fotogramas y se repartieron por vídeo, nunca por fotograma, dejando una sesión con luz natural solo para test. Se compararon un baseline HOG+SVM y dos detectores YOLO11 (pequeño y grande) con tres semillas cada uno, con mAP@0,75, FPS en CPU e intervalo bootstrap pareado por clip. Sobre el mejor detector se construyó una regla de alerta con seguimiento entre fotogramas, evaluada contra eventos anotados a mano. \textbf{Resultados.} YOLO11n alcanzó un mAP@0,75 de $0{,}896 \pm 0{,}007$ frente a $0{,}237 \pm 0{,}004$ del baseline ajustado (diferencia $+0{,}659$, IC95\,\% $[+0{,}577;\,+0{,}714]$), a 14 FPS en un solo hilo de CPU frente a 0,4 FPS del baseline. YOLO11l no fue más preciso ($-0{,}012$, IC95\,\% $[-0{,}030;\,+0{,}002]$) y fue siete veces más lento. La alerta detectó 14 de 15 eventos de test con 0,33 falsos avisos por minuto y un retraso mediano de 0,22\,s. \textbf{Conclusiones.} Un detector pequeño basta para esta tarea; los errores restantes vienen de objetos parecidos (cuchillo y bolígrafo tomados por destornillador) y de objetos sujetos con la mano fuera de la bandeja.
 
 \vspace{1em}
 \noindent\textbf{Palabras clave:} detección de objetos; YOLO; HOG; SVM; seguimiento; conjunto de datos propio.
@@ -298,7 +298,7 @@ Los YOLO reciben la imagen en color. El baseline usa descriptores HOG~\cite{dala
 \label{sec:models}
 
 \subsection{Baseline: HOG + SVM}
-Para cada clase y forma de caja se entrena un SVM lineal~\cite{cortes1995svm}. Los positivos son los recortes de las cajas de train, con sus volteos horizontal y vertical (la cámara mira desde arriba, así que son vistas plausibles). Los negativos son 25 ventanas al azar por imagen que no tocan ningún objeto etiquetado, lo que incluye los objetos parecidos. Después se hace una ronda de minería de falsos positivos: se pasa el detector por train y se añaden como negativos hasta 4\,000 detecciones erróneas. Al predecir se recorre la imagen a varias escalas, se juntan las detecciones de los tres detectores de cada clase y se aplica NMS. Los hiperparámetros (C del SVM, tamaño de la ventana, paso entre escalas, paso de la ventana y umbral de NMS) se ajustaron en valid con 21 combinaciones \tocheck{valores elegidos y resultado del ajuste}. La semilla solo cambia los negativos muestreados.
+Para cada clase y forma de caja se entrena un SVM lineal~\cite{cortes1995svm}. Los positivos son los recortes de las cajas de train, con sus volteos horizontal y vertical (la cámara mira desde arriba, así que son vistas plausibles). Los negativos son 25 ventanas al azar por imagen que no tocan ningún objeto etiquetado, lo que incluye los objetos parecidos. Después se hace una ronda de minería de falsos positivos: se pasa el detector por train y se añaden como negativos hasta 4\,000 detecciones erróneas. Al predecir se recorre la imagen a varias escalas, se juntan las detecciones de los tres detectores de cada clase y se aplica NMS. Los hiperparámetros se ajustaron solo en valid, con la semilla 0 y 23 combinaciones: primero C del SVM (0,001; 0,01; 0,1) por tamaño de ventana (48, 64 y 80 píxeles de lado equivalente), y sobre la mejor, el paso entre escalas (1,05 o 1,1), el paso de la ventana (4 u 8 píxeles) y el umbral de NMS (0,3; 0,4; 0,5). Como la mejor ventana quedó en el borde, se probaron también 96 y 112 píxeles, que empeoraron. Se eligió C~$= 0{,}01$, ventana de 80 píxeles, escalas cada 5\,\%, paso de 8 píxeles y NMS de 0,5, que subió el mAP@0,75 en valid de 0,240 (valores iniciales) a 0,419. La semilla solo cambia los negativos muestreados. Los YOLO, en cambio, se usaron con los valores por defecto, así que el esfuerzo de ajuste del baseline fue mayor.
 
 \subsection{YOLO11n y YOLO11l}
 Se usaron los modelos \emph{nano} (YOLO11n) y \emph{large} (YOLO11l) de Ultralytics~\cite{ultralytics2024yolo11}, preentrenados en COCO, con las mismas condiciones: 50 épocas, imagen de 640, lote de 16 y los valores por defecto del resto. \tocheck{parámetros y GFLOPs de cada modelo, y el optimizador y la tasa de aprendizaje que eligió Ultralytics, en el registro de Colab (línea \texttt{optimizer:})} Sin parada temprana; se guarda el punto con mejor ajuste en valid. La pérdida combina la de caja (CIoU), la de clase (entropía cruzada binaria) y la de distribución de bordes (DFL). El entrenamiento se hizo en Google Colab con una GPU T4.
@@ -314,7 +314,7 @@ Ajuste & HOG + SVM & YOLO11n & YOLO11l \\
 \midrule
 Entrada & gris/color, lado mayor 640 & color, $640\times640$ & color, $640\times640$ \\
 Pérdida & bisagra (SVM lineal) & CIoU + BCE + DFL & CIoU + BCE + DFL \\
-Optimizador / LR & liblinear, C \tocheck{C} & automático \tocheck{} & automático \tocheck{} \\
+Optimizador / LR & liblinear, C = 0,01 & automático \tocheck{} & automático \tocheck{} \\
 Épocas / lote & -- & 50 / 16 & 50 / 16 \\
 Aumentaciones & volteos de positivos & por defecto, solo train & por defecto, solo train \\
 Parada temprana & -- & no; mejor punto en valid & no; mejor punto en valid \\
@@ -362,13 +362,13 @@ Todo el código está en el repositorio del proyecto \tocheck{enlace al reposito
 
 \begin{table}[H]
 \centering
-\caption{Resultados en test (media $\pm$ desviación de tres semillas). YOLO11n es el más preciso y el único rápido en CPU. \tocheck{baseline ajustado}}
+\caption{Resultados en test (media $\pm$ desviación de tres semillas). YOLO11n es el más preciso y el único rápido en CPU. El baseline es el ajustado en valid.}
 \label{tab:main}
 \begin{tabular}{lccc}
 \toprule
 Modelo & mAP@0,75 & mAP@0,50 & FPS (CPU, 1 hilo) \\
 \midrule
-HOG + SVM & $0{,}189 \pm 0{,}001$ & $0{,}440 \pm 0{,}009$ & 1,8 \\
+HOG + SVM & $0{,}237 \pm 0{,}004$ & $0{,}473 \pm 0{,}002$ & 0,4 \\
 YOLO11n & $0{,}896 \pm 0{,}007$ & $0{,}955 \pm 0{,}005$ & 14,1 \\
 YOLO11l & $0{,}884 \pm 0{,}030$ & $0{,}944 \pm 0{,}012$ & 2,1 \\
 \bottomrule
@@ -383,16 +383,18 @@ YOLO11l & $0{,}884 \pm 0{,}030$ & $0{,}944 \pm 0{,}012$ & 2,1 \\
 \toprule
 Comparación & Diferencia & IC 95\,\% \\
 \midrule
-YOLO11n $-$ HOG+SVM & $+0{,}706$ & $[+0{,}604;\,+0{,}782]$ \\
-YOLO11l $-$ HOG+SVM & $+0{,}694$ & $[+0{,}591;\,+0{,}772]$ \\
+YOLO11n $-$ HOG+SVM & $+0{,}659$ & $[+0{,}577;\,+0{,}714]$ \\
+YOLO11l $-$ HOG+SVM & $+0{,}647$ & $[+0{,}568;\,+0{,}702]$ \\
 YOLO11l $-$ YOLO11n & $-0{,}012$ & $[-0{,}030;\,+0{,}002]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{findingbox}
-YOLO11n supera al baseline en $+0{,}706$ de mAP@0,75 (IC95\,\% $[+0{,}604;\,+0{,}782]$) y va a 14 FPS en un solo hilo de CPU; el modelo grande no es más preciso y es siete veces más lento. \tocheck{actualizar con el baseline ajustado}
+YOLO11n supera al baseline ajustado en $+0{,}659$ de mAP@0,75 (IC95\,\% $[+0{,}577;\,+0{,}714]$) y va a 14 FPS en un solo hilo de CPU; el modelo grande no es más preciso y es siete veces más lento.
 \end{findingbox}
+
+El ajuste del baseline en valid mejoró su mAP@0,75 en test de $0{,}189 \pm 0{,}001$ (valores iniciales) a $0{,}237 \pm 0{,}004$, bastante menos que en valid (de 0,240 a 0,419), y lo hizo más lento (de 1,8 a 0,4 FPS) por la ventana mayor y las escalas más finas. Incluso con la configuración más rápida del ajuste, el baseline queda muy lejos de los YOLO; la diferencia no depende del ajuste elegido.
 
 \tocheck{figuras: curvas PR por clase, matriz de confusión y velocidad frente a precisión}
 
@@ -405,7 +407,7 @@ YOLO11n supera al baseline en $+0{,}706$ de mAP@0,75 (IC95\,\% $[+0{,}604;\,+0{,
 \toprule
 Modelo & s1 (24) & s2 (24) & s3 tenue (24) & s4 manta (24) & s5 natural (144) \\
 \midrule
-HOG + SVM & 0,226 & 0,118 & 0,182 & 0,099 & 0,243 \\
+HOG + SVM & 0,279 & 0,272 & 0,238 & 0,172 & 0,259 \\
 YOLO11n & 0,974 & 0,968 & 0,888 & 0,930 & 0,860 \\
 YOLO11l & 0,909 & 0,979 & 0,885 & 0,934 & 0,850 \\
 \bottomrule
