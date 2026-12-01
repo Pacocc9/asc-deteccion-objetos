@@ -39,7 +39,7 @@ OVERLAYS = {
                  "YOLO11n: 0,90 de mAP@0,75 frente a 0,24 del clásico, y 7 veces más rápido que YOLO11l con la misma precisión."),
     "s4": rotulo("La alerta en un vídeo de test",
                  "Seguimiento entre fotogramas: 14 de 15 eventos detectados, un falso aviso cada 3 minutos."),
-    "s5": rotulo("Fallo típico", "El cuchillo, fuera de la bandeja, detectado como destornillador."),
+    "s5": rotulo("Falso aviso: eso no es un destornillador", "Es el cuchillo, fuera de la bandeja. Confundir el cuchillo con el destornillador es el fallo más frecuente del modelo."),
 }
 
 # Escena 2: tira con un fotograma sin cajas de cada sesión, sobre fondo oscuro
