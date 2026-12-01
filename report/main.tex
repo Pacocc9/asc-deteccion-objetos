@@ -230,7 +230,7 @@ El capítulo~\ref{ch:methods} describe los datos, el preprocesado, los modelos y
 
 \section{Datos}
 \label{sec:data}
-\paragraph{Escena y cámara.} La cámara fue un iPhone~13 en vertical u horizontal según la sesión, fijo sobre una mesa encima de una bandeja roja colocada en el suelo, grabando a 1080p y 30 fotogramas por segundo, con el enfoque y la exposición bloqueados. En la escena hay tres clases que se etiquetan (tijeras, destornillador y taza) y tres objetos parecidos que no se etiquetan (pinzas, cuchillo y vaso); la última sesión añade como distractores una llave, un bolígrafo y una ficha de póker. En cada clip se mueven los objetos dentro y fuera de la bandeja con la mano.
+\paragraph{Escena y cámara.} La cámara fue un iPhone~13 en vertical u horizontal según la sesión, fijo y mirando desde arriba (vista cenital) a una bandeja roja colocada en el suelo de baldosa naranja, grabando a 1080p y 30 fotogramas por segundo, con el enfoque y la exposición bloqueados. En la escena hay tres clases que se etiquetan (tijeras, destornillador y taza) y tres objetos parecidos que no se etiquetan (pinzas, cuchillo y vaso); la última sesión añade como distractores una llave, un bolígrafo y una ficha de póker. En cada clip se mueven los objetos dentro y fuera de la bandeja con la mano.
 
 \paragraph{Sesiones.} Se grabaron 5 sesiones de 6 clips (30 vídeos), cambiando la luz y el fondo (tabla~\ref{tab:sesiones}). La sesión 5, con luz natural de ventana, solo se usa en test, como condición que el modelo nunca ve al entrenar.
 
@@ -284,7 +284,7 @@ Total & 708 & 37 & 620 & 571 & 604 \\
 \label{sec:preprocessing}
 \paragraph{Recorte.} Cada sesión se recortó con una ventana fija que deja fuera una franja borrosa del borde inferior (\texttt{config/crops.json}). El recorte se aplicó antes de subir nada a Roboflow.
 
-\paragraph{Muestreo de fotogramas.} De cada clip se extrajeron como mucho 24 fotogramas repartidos de forma uniforme, separados al menos 1,5\,s, para que los clips largos no pesen más que los cortos. Salieron 709 fotogramas; uno se borró durante el etiquetado y quedan 708.
+\paragraph{Muestreo de fotogramas.} De cada clip se extrajeron como mucho 24 fotogramas repartidos de forma uniforme, separados al menos 1,5\,s, para que los clips largos no pesen más que los cortos. Es menos que los 1--2 fotogramas por segundo que sugiere el enunciado: se priorizó no repetir imágenes casi iguales, y aun así se superan las 500 imágenes. Salieron 709 fotogramas; uno se borró durante el etiquetado y quedan 708.
 
 \paragraph{Reparto por vídeo.} Todos los fotogramas de un clip van al mismo reparto, nunca se reparten por fotograma, porque dos fotogramas cercanos de un mismo vídeo son casi iguales y mezclarlos inflaría el resultado. Train contiene los clips 1 a 4 de las sesiones 1 a 4 (382 imágenes); valid, el clip 5 de esas sesiones (86); y test, el clip 6 de esas sesiones y los 6 clips de la sesión 5 (240).
 
