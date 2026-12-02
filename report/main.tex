@@ -635,17 +635,30 @@ Con la anotación original, en la que unas tijeras figuraban como taza, la alert
 \chapter{Uso de herramientas de IA}
 \label{app:ai}
 
+En este proyecto se usó un asistente de IA (Claude, de Anthropic) como apoyo durante todo el trabajo, y la función Auto Label de Roboflow para pre-etiquetar imágenes. El reparto fue el siguiente: yo decidí el problema, los objetos, la escena y las sesiones; grabé los 30 vídeos; etiqueté, revisé y anoté los datos; ejecuté todos los entrenamientos, evaluaciones y medidas de velocidad en Google Colab y en mi portátil; y revisé los resultados. El asistente propuso el plan de grabación, escribió el código de los scripts y el cuaderno de Colab, hizo parte de los análisis sobre las predicciones y redactó el borrador de este informe y el montaje del vídeo. La tabla~\ref{tab:ia} detalla cada uso y cómo lo comprobé.
+
 \begin{table}[H]
 \centering
-\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\caption{Uso de herramientas de IA y comprobación de cada resultado.}
+\label{tab:ia}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}XX@{}}
 \toprule
 Herramienta & Para qué se usó & Cómo lo comprobé \\
 \midrule
-Claude (Anthropic) & Plan de grabación, guías de cada sesión, código de procesado, métricas, baseline, alerta y auditoría, borrador del informe & \tocheck{completar: qué revisaste, qué ejecutaste tú y qué entendiste de cada parte} \\
-Roboflow Auto Label & Pre-etiquetado de 613 imágenes & Revisión de todas las imágenes, comprobación de 30 re-etiquetadas a mano y auditoría con el modelo \\
+Claude & Plan de grabación, ajustes de la cámara y guía de cada sesión & Grabé las sesiones siguiendo la guía, con un clip de prueba antes de algunas, y revisé cada sesión antes de pasar a la siguiente; no hubo que repetir ningún clip \\
+Claude & Script de recorte y extracción de fotogramas (\texttt{process\_videos.py}) & Lo ejecuté en mi portátil; comprobé los recortes en las imágenes de vista previa y que salían 383, 86 y 240 fotogramas; revisé a mano todas las imágenes para descartar caras y datos personales \\
+Roboflow Auto Label & Pre-etiquetado de 613 de las 708 imágenes & Etiqueté 95 a mano; revisé una a una todas las pre-etiquetadas; volví a etiquetar desde cero 30 imágenes al azar y comparé (94,8\,\% de cajas coincidentes con IoU~$\geq 0{,}75$) \\
+Claude & Script de comparación de etiquetas y de auditoría con el modelo & Ejecuté la auditoría; revisé las 3 imágenes marcadas por privacidad y di por buena la clasificación de las 55 marcadas \\
+Claude & Métricas de detección, baseline HOG+SVM y su ajuste, cuaderno de Colab para los YOLO, script de velocidad y comparación con bootstrap & Ejecuté el baseline y los YOLO (3 semillas cada uno), las evaluaciones y las medidas de FPS; comprobé en Colab que los 6 entrenamientos llegaban a 50 épocas y, cuando uno no llegaba, lo reanudé \\
+Claude & Regla de alerta y su evaluación & Anoté a mano los 29 eventos de referencia viendo los 14 clips; ejecuté la detección con seguimiento en mi portátil; revisé el vídeo de la alerta y confirmé una errata de mi anotación \\
+Claude & Figuras, borrador del informe, guion y montaje del vídeo & Revisé el informe y corregí lo que no se ajustaba a lo que hice (por ejemplo, la descripción de la escena); grabé la narración del vídeo \tocheck{completar cuando la grabes} \\
+Claude & Búsqueda de bibliografía y comprobación de los DOI & \tocheck{leí cada artículo y revisé la tabla de literatura} \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+Todo el código, los datos derivados y los resultados están en el repositorio público, de modo que cualquier cifra del informe se puede volver a calcular. \tocheck{confirmar que puedes explicar cada parte del código y de los resultados}
 
 %------------------------------------------------------------
 \bibliographystyle{unsrtnat}
