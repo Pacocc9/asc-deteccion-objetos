@@ -73,7 +73,7 @@
 % \showchecksfalse only when every mark is resolved.
 %------------------------------------------------------------
 \newif\ifshowchecks
-\showcheckstrue
+\showchecksfalse
 \newcommand{\tocheck}[1]{%
   \ifshowchecks\textcolor{red}{\textbf{[CHECK:}~#1\textbf{]}}\fi}
 
@@ -81,7 +81,7 @@
 % GUIDANCE BOXES (delete before submitting)
 %------------------------------------------------------------
 \newif\ifshowguide
-\showguidetrue    % change to \showguidefalse to hide all guidance
+\showguidefalse    % change to \showguidefalse to hide all guidance
 \newcommand{\guide}[1]{%
   \ifshowguide
     \begin{tcolorbox}[colback=black!4, colframe=black!35, boxrule=0.4pt,

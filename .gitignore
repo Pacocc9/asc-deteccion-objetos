@@ -2,6 +2,7 @@
 *.mov
 *.MOV
 *.mp4
+!video/video_final.mp4
 *.MP4
 *.pt
 *.onnx
