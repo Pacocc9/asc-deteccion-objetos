@@ -9,4 +9,6 @@
 | 48–55 s | Falso aviso | Su punto débil: aquí avisa de un destornillador fuera, pero en realidad es el cuchillo. |
 | 55–58 s | Cierre | (silencio) |
 
+Grabada por Francisco el 2 de diciembre; el vídeo final es `video_final.mp4`.
+
 `build_video.py` genera el vídeo sin voz (rutas del entorno donde se montó; necesita playwright y ffmpeg).
